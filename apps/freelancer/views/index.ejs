@@ -1,0 +1,206 @@
+<%- include('partials/head', { title: 'Freelancer Portfolio' , bodyId: 'page-top' }) %>
+    <%- include('partials/navbar', { page: 'home' }) %>
+
+        <header class="masthead bg-primary text-white text-center">
+            <div class="container d-flex align-items-center flex-column">
+                <img class="masthead-avatar mb-5" src="/assets/img/avataaars.svg" alt="Freelancer Avatar" />
+                <h1 class="masthead-heading text-uppercase mb-0">Build and Ship Better Projects</h1>
+                <div class="divider-custom divider-light">
+                    <div class="divider-custom-line"></div>
+                    <div class="divider-custom-icon"><i class="fas fa-star"></i></div>
+                    <div class="divider-custom-line"></div>
+                </div>
+                <p class="masthead-subheading font-weight-light mb-0">Web Applications - Product Pages - Portfolio
+                    Systems</p>
+            </div>
+        </header>
+
+        <section class="page-section portfolio" id="portfolio">
+            <div class="container">
+                <h2 class="page-section-heading text-center text-uppercase text-secondary mb-0">Portfolio</h2>
+                <div class="divider-custom">
+                    <div class="divider-custom-line"></div>
+                    <div class="divider-custom-icon"><i class="fas fa-star"></i></div>
+                    <div class="divider-custom-line"></div>
+                </div>
+                <div class="text-center mb-5">
+                    <a class="btn btn-primary btn-xl text-uppercase" href="/projects/add">Add New Project</a>
+                </div>
+                <div class="row justify-content-center">
+                    <% if (!projects.length) { %>
+                        <div class="col-lg-8">
+                            <div class="portfolio-empty text-center shadow-sm rounded-4 p-5 bg-light">
+                                <h4 class="text-uppercase mb-3">No Projects Yet</h4>
+                                <p class="lead mb-4">Add your first project and it will appear in this portfolio grid
+                                    automatically.</p>
+                                <a class="btn btn-primary btn-xl text-uppercase" href="/projects/add">Create First
+                                    Project</a>
+                            </div>
+                        </div>
+                        <% } %>
+                            <% projects.forEach(function(project) { %>
+                                <div class="col-md-6 col-lg-4 mb-5">
+                                    <div class="portfolio-item mx-auto" data-bs-toggle="modal"
+                                        data-bs-target="#portfolioModal-<%= project._id %>">
+                                        <div
+                                            class="portfolio-item-caption d-flex align-items-center justify-content-center h-100 w-100">
+                                            <div class="portfolio-item-caption-content text-center text-white"><i
+                                                    class="fas fa-plus fa-3x"></i></div>
+                                        </div>
+                                        <img class="img-fluid portfolio-cover" src="/uploads/<%= project.image %>"
+                                            alt="<%= project.title %>" />
+                                    </div>
+                                    <div class="portfolio-card-meta text-center mt-3">
+                                        <h5 class="text-uppercase mb-1">
+                                            <%= project.title %>
+                                        </h5>
+                                        <% if (project.category) { %>
+                                            <p class="text-muted mb-0">
+                                                <%= project.category %>
+                                            </p>
+                                            <% } %>
+                                    </div>
+                                </div>
+                                <% }) %>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section bg-primary text-white mb-0" id="about">
+            <div class="container">
+                <h2 class="page-section-heading text-center text-uppercase text-white">About</h2>
+                <div class="divider-custom divider-light">
+                    <div class="divider-custom-line"></div>
+                    <div class="divider-custom-icon"><i class="fas fa-star"></i></div>
+                    <div class="divider-custom-line"></div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-4 ms-auto">
+                        <p class="lead">This project turns the static Freelancer template into a dynamic portfolio where
+                            project visuals and descriptions are managed from the backend.</p>
+                    </div>
+                    <div class="col-lg-4 me-auto">
+                        <p class="lead">The workflow follows PCAT: upload, list, inspect, edit and delete your own work
+                            while keeping the original template structure recognizable.</p>
+                    </div>
+                </div>
+                <div class="text-center mt-4">
+                    <a class="btn btn-xl btn-outline-light" href="/projects/add">
+                        <i class="fas fa-plus me-2"></i>
+                        Add New Work
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section" id="contact">
+            <div class="container">
+                <h2 class="page-section-heading text-center text-uppercase text-secondary mb-0">Contact Me</h2>
+                <div class="divider-custom">
+                    <div class="divider-custom-line"></div>
+                    <div class="divider-custom-icon"><i class="fas fa-star"></i></div>
+                    <div class="divider-custom-line"></div>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-lg-8 col-xl-7">
+                        <% if (contactStatus==='success' ) { %>
+                            <div class="alert alert-success mb-4">Your message has been sent successfully.</div>
+                            <% } %>
+                                <% if (contactStatus==='error' ) { %>
+                                    <div class="alert alert-danger mb-4">An error occurred while sending your message.
+                                    </div>
+                                    <% } %>
+                                        <form id="contactForm" action="/contact" method="POST">
+                                            <div class="form-floating mb-3">
+                                                <input class="form-control" id="name" name="name" type="text"
+                                                    placeholder="Enter your name..." required />
+                                                <label for="name">Full name</label>
+                                            </div>
+                                            <div class="form-floating mb-3">
+                                                <input class="form-control" id="email" name="email" type="email"
+                                                    placeholder="name@example.com" required />
+                                                <label for="email">Email address</label>
+                                            </div>
+                                            <div class="form-floating mb-3">
+                                                <input class="form-control" id="phone" name="phone" type="tel"
+                                                    placeholder="(123) 456-7890" />
+                                                <label for="phone">Phone number</label>
+                                            </div>
+                                            <div class="form-floating mb-3">
+                                                <textarea class="form-control" id="message" name="message"
+                                                    placeholder="Enter your message here..." style="height: 10rem"
+                                                    required></textarea>
+                                                <label for="message">Message</label>
+                                            </div>
+                                            <button class="btn btn-primary btn-xl" id="submitButton"
+                                                type="submit">Send</button>
+                                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <% projects.forEach(function(project) { %>
+            <div class="portfolio-modal modal fade" id="portfolioModal-<%= project._id %>" tabindex="-1"
+                aria-hidden="true">
+                <div class="modal-dialog modal-xl">
+                    <div class="modal-content">
+                        <div class="modal-header border-0"><button class="btn-close" type="button"
+                                data-bs-dismiss="modal" aria-label="Close"></button></div>
+                        <div class="modal-body text-center pb-5">
+                            <div class="container">
+                                <div class="row justify-content-center">
+                                    <div class="col-lg-8">
+                                        <h2 class="portfolio-modal-title text-secondary text-uppercase mb-0">
+                                            <%= project.title %>
+                                        </h2>
+                                        <div class="divider-custom">
+                                            <div class="divider-custom-line"></div>
+                                            <div class="divider-custom-icon"><i class="fas fa-star"></i></div>
+                                            <div class="divider-custom-line"></div>
+                                        </div>
+                                        <img class="img-fluid rounded mb-5 modal-project-image"
+                                            src="/uploads/<%= project.image %>" alt="<%= project.title %>" />
+                                        <p class="mb-4">
+                                            <%= project.description %>
+                                        </p>
+                                        <ul class="list-inline project-links mb-4">
+                                            <% if (project.category) { %>
+                                                <li><strong>Category:</strong>
+                                                    <%= project.category %>
+                                                </li>
+                                                <% } %>
+                                                    <% if (project.liveUrl) { %>
+                                                        <li><a href="<%= project.liveUrl %>" target="_blank"
+                                                                rel="noreferrer">Live Preview</a></li>
+                                                        <% } %>
+                                                            <% if (project.githubUrl) { %>
+                                                                <li><a href="<%= project.githubUrl %>" target="_blank"
+                                                                        rel="noreferrer">GitHub</a></li>
+                                                                <% } %>
+                                        </ul>
+                                        <div class="admin-actions justify-content-center mb-4">
+                                            <a class="btn btn-outline-secondary text-uppercase"
+                                                href="/projects/<%= project._id %>">Details</a>
+                                            <a class="btn btn-primary text-uppercase"
+                                                href="/projects/<%= project._id %>/edit">Edit</a>
+                                            <form action="/projects/<%= project._id %>?_method=DELETE" method="POST"
+                                                onsubmit="return confirm('Delete this project?')">
+                                                <button class="btn btn-danger text-uppercase"
+                                                    type="submit">Delete</button>
+                                            </form>
+                                        </div>
+                                        <button class="btn btn-primary" data-bs-dismiss="modal">
+                                            <i class="fas fa-xmark fa-fw"></i>
+                                            Close Window
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <% }) %>
+
+                <%- include('partials/footer') %>

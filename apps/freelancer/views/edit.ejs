@@ -1,0 +1,73 @@
+<%- include('partials/head', { title: 'Edit Project - Freelancer' , bodyId: 'page-top' }) %>
+    <%- include('partials/navbar', { page: 'edit' }) %>
+
+        <header class="inner-hero bg-primary text-white text-center">
+            <div class="container d-flex align-items-center flex-column">
+                <h1 class="masthead-heading text-uppercase mb-0">Edit Project</h1>
+                <div class="divider-custom divider-light">
+                    <div class="divider-custom-line"></div>
+                    <div class="divider-custom-icon"><i class="fas fa-star"></i></div>
+                    <div class="divider-custom-line"></div>
+                </div>
+            </div>
+        </header>
+
+        <section class="page-section">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8 col-xl-7">
+                        <div class="content-shell shadow-sm">
+                            <% if (error) { %>
+                                <div class="alert alert-danger mb-4">
+                                    <%= error %>
+                                </div>
+                                <% } %>
+                                    <form action="/projects/<%= project._id %>?_method=PUT" method="POST"
+                                        enctype="multipart/form-data">
+                                        <div class="form-floating mb-3">
+                                            <input class="form-control" id="title" name="title" type="text"
+                                                placeholder="Project title" value="<%= project.title %>" required />
+                                            <label for="title">Project title</label>
+                                        </div>
+                                        <div class="form-floating mb-3">
+                                            <input class="form-control" id="category" name="category" type="text"
+                                                placeholder="Category" value="<%= project.category || '' %>" />
+                                            <label for="category">Category</label>
+                                        </div>
+                                        <div class="form-floating mb-3">
+                                            <input class="form-control" id="liveUrl" name="liveUrl" type="url"
+                                                placeholder="Live URL" value="<%= project.liveUrl || '' %>" />
+                                            <label for="liveUrl">Live URL</label>
+                                        </div>
+                                        <div class="form-floating mb-3">
+                                            <input class="form-control" id="githubUrl" name="githubUrl" type="url"
+                                                placeholder="GitHub URL" value="<%= project.githubUrl || '' %>" />
+                                            <label for="githubUrl">GitHub URL</label>
+                                        </div>
+                                        <div class="form-floating mb-3">
+                                            <textarea class="form-control" id="description" name="description"
+                                                placeholder="Description" style="height: 12rem"
+                                                required><%= project.description %></textarea>
+                                            <label for="description">Description</label>
+                                        </div>
+                                        <div class="mb-4 text-center">
+                                            <img class="img-fluid rounded current-project-image"
+                                                src="/uploads/<%= project.image %>" alt="<%= project.title %>" />
+                                        </div>
+                                        <div class="mb-4">
+                                            <label class="form-label fw-bold text-uppercase small">Replace image</label>
+                                            <input class="form-control" name="image" type="file" accept="image/*" />
+                                        </div>
+                                        <div class="admin-actions justify-content-center">
+                                            <a class="btn btn-outline-secondary btn-xl"
+                                                href="/projects/<%= project._id %>">Back</a>
+                                            <button class="btn btn-primary btn-xl" type="submit">Update Project</button>
+                                        </div>
+                                    </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <%- include('partials/footer') %>

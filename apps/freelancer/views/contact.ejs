@@ -1,0 +1,56 @@
+<%- include('partials/head', { title: 'Contact - Freelancer' , bodyId: 'page-top' }) %>
+    <%- include('partials/navbar', { page: 'contact' }) %>
+
+        <header class="inner-hero bg-primary text-white text-center">
+            <div class="container d-flex align-items-center flex-column">
+                <h1 class="masthead-heading text-uppercase mb-0">Contact</h1>
+                <div class="divider-custom divider-light">
+                    <div class="divider-custom-line"></div>
+                    <div class="divider-custom-icon"><i class="fas fa-star"></i></div>
+                    <div class="divider-custom-line"></div>
+                </div>
+            </div>
+        </header>
+
+        <section class="page-section">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8 col-xl-7">
+                        <% if (typeof success !=='undefined' && success) { %>
+                            <div class="alert alert-success mb-4">Message sent!</div>
+                            <% } %>
+                                <% if (typeof error !=='undefined' && error) { %>
+                                    <div class="alert alert-danger mb-4">
+                                        <%= error %>
+                                    </div>
+                                    <% } %>
+                                        <form id="contactForm" action="/contact" method="POST">
+                                            <div class="form-floating mb-3">
+                                                <input class="form-control" id="name" name="name" type="text"
+                                                    placeholder="Enter your name..." required />
+                                                <label for="name">Full name</label>
+                                            </div>
+                                            <div class="form-floating mb-3">
+                                                <input class="form-control" id="email" name="email" type="email"
+                                                    placeholder="name@example.com" required />
+                                                <label for="email">Email address</label>
+                                            </div>
+                                            <div class="form-floating mb-3">
+                                                <input class="form-control" id="phone" name="phone" type="tel"
+                                                    placeholder="(123) 456-7890" />
+                                                <label for="phone">Phone number</label>
+                                            </div>
+                                            <div class="form-floating mb-3">
+                                                <textarea class="form-control" id="message" name="message"
+                                                    placeholder="Enter your message here..." style="height: 10rem"
+                                                    required></textarea>
+                                                <label for="message">Message</label>
+                                            </div>
+                                            <button class="btn btn-primary btn-xl" type="submit">Send</button>
+                                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <%- include('partials/footer') %>

@@ -1,0 +1,66 @@
+.nav-add-button {
+  font-size: 0.85rem;
+  padding: 0.8rem 1rem;
+}
+
+.inner-hero {
+  padding-top: 12rem;
+  padding-bottom: 5rem;
+}
+
+.content-shell {
+  background: #fff;
+  border-radius: 1.5rem;
+  padding: 3rem;
+}
+
+.portfolio-cover {
+  width: 100%;
+  height: 18rem;
+  object-fit: cover;
+}
+
+.modal-project-image,
+.current-project-image,
+.detail-project-image {
+  max-height: 32rem;
+  object-fit: cover;
+}
+
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.portfolio-list-card {
+  display: block;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.project-links a {
+  color: #1abc9c;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.project-links a:hover {
+  color: #15967d;
+}
+
+@media (max-width: 991.98px) {
+  .content-shell {
+    padding: 2rem 1.25rem;
+  }
+
+  .nav-add-button {
+    display: inline-block;
+    margin-top: 0.75rem;
+  }
+}

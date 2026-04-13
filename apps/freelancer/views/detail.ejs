@@ -1,0 +1,54 @@
+<%- include('partials/head', { title: `${project.title} - Freelancer`, bodyId: 'page-top' }) %>
+    <%- include('partials/navbar', { page: 'detail' }) %>
+
+        <header class="inner-hero bg-primary text-white text-center">
+            <div class="container d-flex align-items-center flex-column">
+                <h1 class="masthead-heading text-uppercase mb-0">
+                    <%= project.title %>
+                </h1>
+                <div class="divider-custom divider-light">
+                    <div class="divider-custom-line"></div>
+                    <div class="divider-custom-icon"><i class="fas fa-star"></i></div>
+                    <div class="divider-custom-line"></div>
+                </div>
+                <% if (project.category) { %>
+                    <p class="masthead-subheading font-weight-light mb-0">
+                        <%= project.category %>
+                    </p>
+                    <% } %>
+            </div>
+        </header>
+
+        <section class="page-section">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <div class="content-shell shadow-sm">
+                            <img class="img-fluid rounded mb-5 detail-project-image" src="/uploads/<%= project.image %>"
+                                alt="<%= project.title %>" />
+                            <p class="lead mb-4">
+                                <%= project.description %>
+                            </p>
+                            <div class="project-links mb-4">
+                                <% if (project.liveUrl) { %><a href="<%= project.liveUrl %>" target="_blank"
+                                        rel="noreferrer">Live Preview</a>
+                                    <% } %>
+                                        <% if (project.githubUrl) { %><a href="<%= project.githubUrl %>" target="_blank"
+                                                rel="noreferrer">GitHub Repository</a>
+                                            <% } %>
+                            </div>
+                            <div class="admin-actions">
+                                <a class="btn btn-primary" href="/projects/<%= project._id %>/edit">Edit</a>
+                                <form action="/projects/<%= project._id %>?_method=DELETE" method="POST"
+                                    onsubmit="return confirm('Delete this project?')">
+                                    <button class="btn btn-danger" type="submit">Delete</button>
+                                </form>
+                                <a class="btn btn-outline-secondary" href="/#portfolio">Back To Portfolio</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <%- include('partials/footer') %>
