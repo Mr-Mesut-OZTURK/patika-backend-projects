@@ -1,0 +1,57 @@
+<%- include('../../partials/head', { pageTitle }) %>
+    <%- include('../../partials/header', { activePage }) %>
+        <%- include('../../partials/page-banner', { title: 'Our Trainers' }) %>
+
+            <div class="trainers">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="titlepage">
+                                <p>Each trainer has a public profile page and a private dashboard for their own
+                                    programs.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <% if (trainers.length===0) { %>
+                            <div class="col-md-12">
+                                <div class="app-empty-state">No trainers have signed up yet.</div>
+                            </div>
+                            <% } %>
+                                <% trainers.forEach((trainer, index)=> { %>
+                                    <div class="col-md-4">
+                                        <div class="trainer_box app-card trainer-profile-card">
+                                            <div class="trainer_img">
+                                                <figure><img
+                                                        src="<%= trainer.avatar || ['/images/tra.jpg', '/images/tra0.jpg', '/images/tra1.jpg'][index % 3] %>"
+                                                        alt="<%= trainer.fullName %>"></figure>
+                                            </div>
+                                            <div class="trainer app-card-body">
+                                                <h3>
+                                                    <%= trainer.fullName %>
+                                                </h3>
+                                                <p>
+                                                    <%= trainer.specialty %>
+                                                </p>
+                                                <p>
+                                                    <%= trainer.bio %>
+                                                </p>
+                                                <div class="app-profile-stats">
+                                                    <span><strong>
+                                                            <%= trainingCounts[String(trainer._id)] || 0 %>
+                                                        </strong> trainings</span>
+                                                    <span><strong>
+                                                            <%= memberCounts[String(trainer._id)] || 0 %>
+                                                        </strong> enrollments</span>
+                                                </div>
+                                                <a class="read_more" href="/trainers/<%= trainer.slug %>">View
+                                                    profile</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <% }) %>
+                    </div>
+                </div>
+            </div>
+
+            <%- include('../../partials/footer') %>

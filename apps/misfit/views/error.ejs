@@ -1,0 +1,20 @@
+<%- include('partials/head', { pageTitle }) %>
+    <%- include('partials/header', { activePage }) %>
+        <%- include('partials/page-banner', { title: pageTitle }) %>
+
+            <section class="app-section">
+                <div class="container">
+                    <div class="app-card error-card">
+                        <div class="app-card-body">
+                            <h2>
+                                <%= message %>
+                            </h2>
+                            <p>The request could not be completed. Use the navigation above to continue browsing the
+                                app.</p>
+                            <a class="read_more" href="/">Go Home</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <%- include('partials/footer') %>

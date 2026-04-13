@@ -1,0 +1,113 @@
+<%- include('../partials/head', { pageTitle }) %>
+    <%- include('../partials/header', { activePage }) %>
+        <%- include('../partials/page-banner', { title: 'Create Your Account' }) %>
+            <%- include('../partials/alerts', { errors, success: '' }) %>
+
+                <section class="app-section auth-stage auth-stage-register">
+                    <div class="container">
+                        <div class="auth-layout auth-layout-register">
+                            <div class="auth-showcase auth-showcase-register">
+                                <span class="app-kicker">New to Misfit Pro</span>
+                                <h2>Build your place in a coach-led training platform.</h2>
+                                <p>Create a member or trainer account with validated credentials and role-based access,
+                                    all inside the original Misfit visual language.</p>
+
+                                <div class="auth-benefit-list">
+                                    <div class="auth-benefit-item">
+                                        <strong>Member flow</strong>
+                                        <span>Explore, join, and track trainer-led programs.</span>
+                                    </div>
+                                    <div class="auth-benefit-item">
+                                        <strong>Trainer flow</strong>
+                                        <span>Create trainings, manage enrollments, and present your specialty.</span>
+                                    </div>
+                                    <div class="auth-benefit-item">
+                                        <strong>Clean onboarding</strong>
+                                        <span>Validated forms, secure credentials, and immediate dashboard
+                                            access.</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="auth-card auth-card-premium auth-card-register">
+                                <span class="app-kicker">Role-based registration</span>
+                                <h2>Join Misfit Pro</h2>
+                                <p>Pick your role, complete your profile basics, and enter the platform with the correct
+                                    dashboard experience.</p>
+
+                                <form action="/auth/register" method="POST"
+                                    class="app-form app-form-grid auth-form-rich">
+                                    <div class="app-form-field">
+                                        <label for="register-fullName">Full name</label>
+                                        <input id="register-fullName" class="contactus" type="text" name="fullName"
+                                            value="<%= formData.fullName %>" placeholder="Your full name" required>
+                                    </div>
+
+                                    <div class="app-form-field">
+                                        <label for="register-email">Email</label>
+                                        <input id="register-email" class="contactus" type="email" name="email"
+                                            value="<%= formData.email %>" placeholder="you@example.com" required>
+                                    </div>
+
+                                    <div class="app-form-field">
+                                        <label for="register-password">Password</label>
+                                        <input id="register-password" class="contactus" type="password" name="password"
+                                            placeholder="Minimum 6 characters" required>
+                                    </div>
+
+                                    <div class="app-form-field">
+                                        <label for="register-confirmPassword">Confirm password</label>
+                                        <input id="register-confirmPassword" class="contactus" type="password"
+                                            name="confirmPassword" placeholder="Repeat your password" required>
+                                    </div>
+
+                                    <div class="app-form-full">
+                                        <span class="app-form-label">Choose your role</span>
+                                        <div class="auth-role-grid">
+                                            <label class="auth-role-option">
+                                                <input type="radio" name="role" value="member"
+                                                    <%=formData.role==='member' ? 'checked' : '' %>>
+                                                <span class="auth-role-card">
+                                                    <strong>Member</strong>
+                                                    <small>Join trainer-created programs and manage your
+                                                        enrollments.</small>
+                                                </span>
+                                            </label>
+                                            <label class="auth-role-option">
+                                                <input type="radio" name="role" value="trainer"
+                                                    <%=formData.role==='trainer' ? 'checked' : '' %>>
+                                                <span class="auth-role-card">
+                                                    <strong>Trainer</strong>
+                                                    <small>Create and control your own training catalog with enrolled
+                                                        members.</small>
+                                                </span>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div class="app-form-field">
+                                        <label for="register-specialty">Specialty</label>
+                                        <input id="register-specialty" class="contactus" type="text" name="specialty"
+                                            value="<%= formData.specialty %>" placeholder="Strength, yoga, mobility...">
+                                        <span class="auth-field-help">Required for trainer accounts.</span>
+                                    </div>
+
+                                    <div class="app-form-full app-form-field">
+                                        <label for="register-bio">Bio</label>
+                                        <textarea id="register-bio" class="textarea" name="bio"
+                                            placeholder="Tell us about your training focus or goals."><%= formData.bio %></textarea>
+                                    </div>
+
+                                    <div class="app-form-full app-form-actions">
+                                        <button class="send_btn auth-submit" type="submit">Create Account</button>
+                                    </div>
+                                </form>
+
+                                <p class="auth-meta auth-meta-split">Already registered? <a href="/auth/login">Login
+                                        instead</a>.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <%- include('../partials/footer') %>

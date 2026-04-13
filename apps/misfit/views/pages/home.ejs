@@ -1,0 +1,237 @@
+<%- include('../partials/head', { pageTitle }) %>
+    <%- include('../partials/header', { activePage }) %>
+
+        <section class="banner_main">
+            <div id="myCarousel" class="carousel slide banner" data-ride="carousel">
+                <ol class="carousel-indicators">
+                    <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
+                    <li data-target="#myCarousel" data-slide-to="1"></li>
+                    <li data-target="#myCarousel" data-slide-to="2"></li>
+                </ol>
+                <div class="carousel-inner">
+                    <div class="carousel-item active"><img class="first-slide" src="/images/banner1.jpg"
+                            alt="Fitness banner"></div>
+                    <div class="carousel-item"><img class="second-slide" src="/images/banner2.jpg"
+                            alt="Training banner"></div>
+                    <div class="carousel-item"><img class="third-slide" src="/images/banner3.jpg" alt="Coaching banner">
+                    </div>
+                </div>
+                <a class="carousel-control-prev" href="#myCarousel" role="button" data-slide="prev"><i
+                        class="fa fa-long-arrow-left" aria-hidden="true"></i><span class="sr-only">Previous</span></a>
+                <a class="carousel-control-next" href="#myCarousel" role="button" data-slide="next"><i
+                        class="fa fa-long-arrow-right" aria-hidden="true"></i><span class="sr-only">Next</span></a>
+            </div>
+            <div class="banner_text">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-10">
+                            <div class="stewart">
+                                <span>functional coaching</span>
+                                <h1>Train smarter with Misfit Pro</h1>
+                                <p>Role-based membership, trainer-owned programs, and a clean multi-page experience
+                                    built on the Misfit template.</p>
+                                <a class="read_more" href="/contact">Contact us</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="about">
+            <div class="container">
+                <div class="row d_flex">
+                    <div class="col-md-5">
+                        <div class="titlepage">
+                            <h2>About Misfit Pro</h2>
+                            <p>Members join programs, trainers manage their own training catalog, and the whole
+                                experience stays simple enough to deploy like the previous Patika projects.</p>
+                            <a class="read_more" href="/about">Read More</a>
+                        </div>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="about_img">
+                            <figure><img src="/images/about.jpg" alt="About Misfit"></figure>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="services">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="titlepage">
+                            <h2>Featured Trainings</h2>
+                            <p>Newest programs created by trainers on the platform.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <% if (featuredTrainings.length===0) { %>
+                        <div class="col-md-12">
+                            <div class="app-empty-state">No trainings yet. Trainers can create their first plan after
+                                registration.</div>
+                        </div>
+                        <% } %>
+                            <% featuredTrainings.forEach((training)=> { %>
+                                <div class="col-md-4">
+                                    <div class="app-card training-card">
+                                        <div class="se_img">
+                                            <figure><img src="<%= training.image %>" alt="<%= training.title %>">
+                                            </figure>
+                                        </div>
+                                        <div class="app-card-body">
+                                            <span class="app-badge">
+                                                <%= training.level %>
+                                            </span>
+                                            <h3>
+                                                <%= training.title %>
+                                            </h3>
+                                            <p>
+                                                <%= training.summary %>
+                                            </p>
+                                            <p class="app-meta">Coach: <%= training.trainer.fullName %> · <%=
+                                                        training.durationWeeks %> weeks</p>
+                                            <a class="read_more" href="/trainings/<%= training.slug %>">View
+                                                training</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <% }) %>
+                </div>
+            </div>
+        </div>
+
+        <div class="latest">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="titlepage">
+                            <h2>Platform Snapshot</h2>
+                            <p>Core entities the project brief asked for, now visible on the public landing page.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row align-items-center">
+                    <div class="col-sm-12 col-lg-6">
+                        <div class="news_img">
+                            <figure><img src="/images/nes.jpg" alt="Misfit community"></figure>
+                        </div>
+                    </div>
+                    <div class="col-sm-12 col-lg-6">
+                        <div class="app-stats-grid">
+                            <div class="app-stat-card"><strong>
+                                    <%= stats.trainingCount %>
+                                </strong><span>Trainings</span></div>
+                            <div class="app-stat-card"><strong>
+                                    <%= stats.trainerCount %>
+                                </strong><span>Trainers</span></div>
+                            <div class="app-stat-card"><strong>
+                                    <%= stats.memberCount %>
+                                </strong><span>Members</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="trainers">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="titlepage">
+                            <h2>Our Trainers</h2>
+                            <p>Each trainer owns their programs and manages enrolled members from the dashboard.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <% if (trainers.length===0) { %>
+                        <div class="col-md-12">
+                            <div class="app-empty-state">Trainer accounts will appear here after registration.</div>
+                        </div>
+                        <% } %>
+                            <% trainers.forEach((trainer, index)=> { %>
+                                <div class="col-md-4">
+                                    <div class="trainer_box app-card">
+                                        <div class="trainer_img">
+                                            <figure><img
+                                                    src="<%= trainer.avatar || ['/images/tra.jpg', '/images/tra0.jpg', '/images/tra1.jpg'][index % 3] %>"
+                                                    alt="<%= trainer.fullName %>"></figure>
+                                        </div>
+                                        <div class="trainer app-card-body">
+                                            <h3>
+                                                <%= trainer.fullName %>
+                                            </h3>
+                                            <p>
+                                                <%= trainer.specialty %>
+                                            </p>
+                                            <a class="read_more" href="/trainers/<%= trainer.slug %>">Open profile</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <% }) %>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="titlepage">
+                            <h2>Gallery</h2>
+                            <p>The original Misfit visual style stays intact while the data layer becomes dynamic.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="tz-gallery">
+                        <div class="col-sm-12">
+                            <div class="row">
+                                <% galleryImages.forEach((image)=> { %>
+                                    <div class="col-sm-6 col-md-4">
+                                        <a class="gallery_img" href="<%= image %>"><img src="<%= image %>"
+                                                alt="Gallery image"></a>
+                                    </div>
+                                    <% }) %>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="contact" class="contact">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="titlepage">
+                            <h2>Ready to start?</h2>
+                            <p>Use the contact page to send a stored message or register to explore the role-based
+                                flows.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="app-cta-card">
+                            <h3>For trainers</h3>
+                            <p>Create your own trainings, edit them later, and see which members joined each one.</p>
+                            <a class="read_more" href="/auth/register">Register as trainer</a>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="app-cta-card">
+                            <h3>For members</h3>
+                            <p>Browse public training detail pages and enroll in the programs that fit your routine.</p>
+                            <a class="read_more" href="/contact">Send a message</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <%- include('../partials/footer') %>

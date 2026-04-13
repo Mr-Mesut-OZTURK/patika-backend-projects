@@ -1,0 +1,326 @@
+<% const roleHeading=profile.role==='admin' ? 'Platform Command Center' : profile.role==='trainer' ? 'Coach Workspace'
+    : 'Member Overview' ; const roleDescription=profile.role==='admin'
+    ? 'Monitor trainings, watch incoming contact flow, and keep the Misfit platform organized from one dashboard.' :
+    profile.role==='trainer'
+    ? 'Create training plans, review enrollments, and shape the member experience through your own catalog.'
+    : 'Track your joined programs, follow the trainers behind them, and keep your training journey in one place.' ;
+    const profileSummary=profile.bio || (profile.role==='admin'
+    ? 'Overseeing the platform, trainer activity, and community communication.' : profile.role==='trainer'
+    ? 'Building structured programs for the Misfit community.'
+    : 'Focused on steady progress and better training habits.' ); %>
+
+    <%- include('partials/head', { pageTitle }) %>
+        <%- include('partials/header', { activePage }) %>
+            <%- include('partials/page-banner', { title: 'Dashboard' }) %>
+
+                <section class="app-section">
+                    <div class="container">
+                        <div class="dashboard-shell">
+                            <div class="dashboard-hero-card">
+                                <div class="dashboard-hero-copy">
+                                    <span class="app-kicker">
+                                        <%= profile.role %> workspace
+                                    </span>
+                                    <span class="app-badge">
+                                        <%= profile.role %>
+                                    </span>
+                                    <h2>
+                                        <%= roleHeading %>
+                                    </h2>
+                                    <h3>
+                                        <%= profile.fullName %>
+                                    </h3>
+                                    <p>
+                                        <%= roleDescription %>
+                                    </p>
+                                    <p class="dashboard-subcopy">
+                                        <%= profileSummary %>
+                                    </p>
+
+                                    <div class="dashboard-highlight-row">
+                                        <% if (profile.specialty) { %>
+                                            <span class="dashboard-highlight">Specialty: <%= profile.specialty %></span>
+                                            <% } %>
+                                                <% if (profile.email) { %>
+                                                    <span class="dashboard-highlight">
+                                                        <%= profile.email %>
+                                                    </span>
+                                                    <% } %>
+                                                        <% if (profile.role==='admin' ) { %>
+                                                            <span class="dashboard-highlight">Inbox: <%=
+                                                                    stats.totalMessages %> total messages</span>
+                                                            <% } %>
+                                    </div>
+
+                                    <% if (profile.role==='trainer' ) { %>
+                                        <div class="dashboard-actions dashboard-actions-hero">
+                                            <a class="read_more" href="/trainings/new">Create training</a>
+                                        </div>
+                                        <% } %>
+                                </div>
+
+                                <div class="dashboard-overview-grid">
+                                    <div class="dashboard-overview-tile">
+                                        <span>Trainings</span>
+                                        <strong>
+                                            <%= stats.totalTrainings %>
+                                        </strong>
+                                        <small>Published across the platform</small>
+                                    </div>
+                                    <div class="dashboard-overview-tile">
+                                        <span>Members</span>
+                                        <strong>
+                                            <%= stats.totalMembers %>
+                                        </strong>
+                                        <small>Registered on Misfit Pro</small>
+                                    </div>
+                                    <div class="dashboard-overview-tile">
+                                        <span>Trainers</span>
+                                        <strong>
+                                            <%= stats.totalTrainers %>
+                                        </strong>
+                                        <small>Active coaching profiles</small>
+                                    </div>
+                                    <div class="dashboard-overview-tile">
+                                        <span>
+                                            <%= profile.role==='admin' ? 'Messages' : profile.role==='trainer'
+                                                ? 'Your plans' : 'Enrollments' %>
+                                        </span>
+                                        <strong>
+                                            <%= profile.role==='admin' ? stats.totalMessages : profile.role==='trainer'
+                                                ? trainerTrainings.length : memberTrainings.length %>
+                                        </strong>
+                                        <small>
+                                            <%= profile.role==='admin' ? 'Contact entries in the inbox' :
+                                                profile.role==='trainer' ? 'Programs you currently manage'
+                                                : 'Programs you have joined' %>
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <% if (profile.role==='trainer' ) { %>
+                                <section class="dashboard-panel-section">
+                                    <div class="dashboard-section-head">
+                                        <div>
+                                            <span class="app-kicker">Coach tools</span>
+                                            <h3>Your training catalog</h3>
+                                            <p>Each training stays attached to your profile and shows its enrolled
+                                                members.</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="dashboard-grid">
+                                        <% if (trainerTrainings.length===0) { %>
+                                            <div class="app-empty-state">You have not created any trainings yet.</div>
+                                            <% } %>
+
+                                                <% trainerTrainings.forEach((training)=> { %>
+                                                    <div class="app-card dashboard-record-card">
+                                                        <div class="app-card-body">
+                                                            <div class="dashboard-card-top">
+                                                                <span class="app-badge">
+                                                                    <%= training.level %>
+                                                                </span>
+                                                                <span class="dashboard-chip">
+                                                                    <%= training.members.length %> enrolled
+                                                                </span>
+                                                            </div>
+                                                            <h3>
+                                                                <%= training.title %>
+                                                            </h3>
+                                                            <p>
+                                                                <%= training.summary %>
+                                                            </p>
+                                                            <div class="dashboard-meta-row">
+                                                                <span>
+                                                                    <%= training.durationWeeks %> weeks
+                                                                </span>
+                                                                <span>
+                                                                    <%= training.category %>
+                                                                </span>
+                                                            </div>
+
+                                                            <div class="dashboard-actions">
+                                                                <a class="read_more"
+                                                                    href="/trainings/<%= training.slug %>">View</a>
+                                                                <a class="read_more secondary-link"
+                                                                    href="/trainings/<%= training.slug %>/edit">Edit</a>
+                                                                <form
+                                                                    action="/trainings/<%= training.slug %>?_method=DELETE"
+                                                                    method="POST">
+                                                                    <button class="read_more danger-link"
+                                                                        type="submit">Delete</button>
+                                                                </form>
+                                                            </div>
+
+                                                            <div class="member-list dashboard-member-stack">
+                                                                <h4>Members</h4>
+                                                                <% if (training.members.length===0) { %>
+                                                                    <p>No members enrolled yet.</p>
+                                                                    <% } %>
+                                                                        <% training.members.forEach((member)=> { %>
+                                                                            <div class="member-pill">
+                                                                                <%= member.fullName %> · <%=
+                                                                                        member.email %>
+                                                                            </div>
+                                                                            <% }) %>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <% }) %>
+                                    </div>
+                                </section>
+                                <% } %>
+
+                                    <% if (profile.role==='member' ) { %>
+                                        <section class="dashboard-panel-section">
+                                            <div class="dashboard-section-head">
+                                                <div>
+                                                    <span class="app-kicker">Your programs</span>
+                                                    <h3>Enrolled trainings</h3>
+                                                    <p>Review the programs you joined and jump back into the details
+                                                        anytime.</p>
+                                                </div>
+                                            </div>
+
+                                            <div class="dashboard-grid">
+                                                <% if (memberTrainings.length===0) { %>
+                                                    <div class="app-empty-state">You have not enrolled in any training
+                                                        yet.</div>
+                                                    <% } %>
+
+                                                        <% memberTrainings.forEach((training)=> { %>
+                                                            <div class="app-card dashboard-record-card">
+                                                                <div class="app-card-body">
+                                                                    <div class="dashboard-card-top">
+                                                                        <span class="app-badge">
+                                                                            <%= training.level %>
+                                                                        </span>
+                                                                        <span class="dashboard-chip">
+                                                                            <%= training.durationWeeks %> weeks
+                                                                        </span>
+                                                                    </div>
+                                                                    <h3>
+                                                                        <%= training.title %>
+                                                                    </h3>
+                                                                    <p>
+                                                                        <%= training.summary %>
+                                                                    </p>
+                                                                    <p class="app-meta">Trainer: <a
+                                                                            href="/trainers/<%= training.trainer.slug %>">
+                                                                            <%= training.trainer.fullName %>
+                                                                        </a></p>
+                                                                    <div class="dashboard-actions">
+                                                                        <a class="read_more"
+                                                                            href="/trainings/<%= training.slug %>">View</a>
+                                                                        <form
+                                                                            action="/trainings/<%= training.slug %>/leave"
+                                                                            method="POST">
+                                                                            <button class="read_more danger-link"
+                                                                                type="submit">Leave training</button>
+                                                                        </form>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <% }) %>
+                                            </div>
+                                        </section>
+                                        <% } %>
+
+                                            <% if (profile.role==='admin' ) { %>
+                                                <section class="dashboard-panel-section">
+                                                    <div class="dashboard-section-head">
+                                                        <div>
+                                                            <span class="app-kicker">Operations</span>
+                                                            <h3>Training catalog</h3>
+                                                            <p>Survey every trainer-owned program and keep an eye on
+                                                                member volume.</p>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="dashboard-grid">
+                                                        <% if (allTrainings.length===0) { %>
+                                                            <div class="app-empty-state">No trainings have been created
+                                                                yet.</div>
+                                                            <% } %>
+
+                                                                <% allTrainings.forEach((training)=> { %>
+                                                                    <div
+                                                                        class="app-card dashboard-record-card dashboard-admin-card">
+                                                                        <div class="app-card-body">
+                                                                            <div class="dashboard-card-top">
+                                                                                <span class="app-badge">
+                                                                                    <%= training.level %>
+                                                                                </span>
+                                                                                <span class="dashboard-chip">
+                                                                                    <%= training.members.length %>
+                                                                                        members
+                                                                                </span>
+                                                                            </div>
+                                                                            <h3>
+                                                                                <%= training.title %>
+                                                                            </h3>
+                                                                            <p>
+                                                                                <%= training.summary %>
+                                                                            </p>
+                                                                            <div class="dashboard-meta-row">
+                                                                                <span>Coach: <%=
+                                                                                        training.trainer.fullName %>
+                                                                                        </span>
+                                                                                <span>
+                                                                                    <%= training.category %>
+                                                                                </span>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <% }) %>
+                                                    </div>
+                                                </section>
+
+                                                <section class="dashboard-panel-section">
+                                                    <div class="dashboard-section-head">
+                                                        <div>
+                                                            <span class="app-kicker">Inbox</span>
+                                                            <h3>Recent contact messages</h3>
+                                                            <p>The latest incoming messages from the public contact
+                                                                page.</p>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="dashboard-message-grid">
+                                                        <% if (recentMessages.length===0) { %>
+                                                            <div class="app-empty-state">No contact messages yet.</div>
+                                                            <% } %>
+
+                                                                <% recentMessages.forEach((message)=> { %>
+                                                                    <div
+                                                                        class="app-card message-card dashboard-message-card">
+                                                                        <div class="app-card-body">
+                                                                            <div class="dashboard-card-top">
+                                                                                <span
+                                                                                    class="dashboard-chip dashboard-chip-accent">
+                                                                                    <%= message.subject %>
+                                                                                </span>
+                                                                            </div>
+                                                                            <h3>
+                                                                                <%= message.name %>
+                                                                            </h3>
+                                                                            <p class="app-meta">
+                                                                                <%= message.email %> · <%= message.phone
+                                                                                        %>
+                                                                            </p>
+                                                                            <p>
+                                                                                <%= message.message %>
+                                                                            </p>
+                                                                        </div>
+                                                                    </div>
+                                                                    <% }) %>
+                                                    </div>
+                                                </section>
+                                                <% } %>
+                        </div>
+                    </div>
+                </section>
+
+                <%- include('partials/footer') %>

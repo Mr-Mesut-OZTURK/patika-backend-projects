@@ -1,0 +1,60 @@
+<%- include('../partials/head', { pageTitle }) %>
+    <%- include('../partials/header', { activePage }) %>
+        <%- include('../partials/page-banner', { title: training.title }) %>
+
+            <section class="app-section">
+                <div class="container">
+                    <div class="app-training-hero">
+                        <div class="app-training-image"><img src="<%= training.image %>" alt="<%= training.title %>">
+                        </div>
+                        <div class="app-training-copy">
+                            <span class="app-badge">
+                                <%= training.level %>
+                            </span>
+                            <h2>
+                                <%= training.title %>
+                            </h2>
+                            <p>
+                                <%= training.description %>
+                            </p>
+                            <p class="app-meta">Category: <%= training.category %> · Duration: <%=
+                                        training.durationWeeks %> weeks · Price: $<%= training.price %>
+                            </p>
+                            <p class="app-meta">Trainer: <a href="/trainers/<%= training.trainer.slug %>">
+                                    <%= training.trainer.fullName %>
+                                </a></p>
+                            <div class="dashboard-actions">
+                                <% if (currentUser && currentUser.role==='member' && !isEnrolled) { %>
+                                    <form action="/trainings/<%= training.slug %>/enroll" method="POST"><button
+                                            class="read_more" type="submit">Enroll now</button></form>
+                                    <% } %>
+                                        <% if (currentUser && currentUser.role==='member' && isEnrolled) { %>
+                                            <form action="/trainings/<%= training.slug %>/leave" method="POST"><button
+                                                    class="read_more danger-link" type="submit">Leave training</button>
+                                            </form>
+                                            <% } %>
+                                                <% if (isOwner) { %>
+                                                    <a class="read_more secondary-link"
+                                                        href="/trainings/<%= training.slug %>/edit">Edit training</a>
+                                                    <% } %>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="member-list app-card mt-4">
+                        <div class="app-card-body">
+                            <h3>Enrolled members</h3>
+                            <% if (training.members.length===0) { %>
+                                <p>No members enrolled yet.</p>
+                                <% } %>
+                                    <% training.members.forEach((member)=> { %>
+                                        <div class="member-pill">
+                                            <%= member.fullName %> · <%= member.email %>
+                                        </div>
+                                        <% }) %>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <%- include('../partials/footer') %>

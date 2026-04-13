@@ -1,0 +1,24 @@
+<% const alertErrors=typeof errors !=='undefined' && Array.isArray(errors) ? errors : []; const alertSuccess=typeof
+  success !=='undefined' ? success : '' ; %>
+  <% if (alertErrors.length || alertSuccess) { %>
+    <section class="app-alert-wrap">
+      <div class="container">
+        <% if (alertErrors.length) { %>
+          <div class="app-alert app-alert-error">
+            <ul>
+              <% alertErrors.forEach((error)=> { %>
+                <li>
+                  <%= error %>
+                </li>
+                <% }) %>
+            </ul>
+          </div>
+          <% } %>
+            <% if (alertSuccess) { %>
+              <div class="app-alert app-alert-success">
+                <%= alertSuccess %>
+              </div>
+              <% } %>
+      </div>
+    </section>
+    <% } %>

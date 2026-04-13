@@ -1,0 +1,76 @@
+<%- include('../../partials/head', { pageTitle }) %>
+    <%- include('../../partials/header', { activePage }) %>
+        <%- include('../../partials/page-banner', { title: trainer.fullName }) %>
+
+            <section class="app-section">
+                <div class="container">
+                    <div class="app-trainer-hero">
+                        <div class="app-trainer-copy">
+                            <span class="app-badge">
+                                <%= trainer.specialty %>
+                            </span>
+                            <h2>
+                                <%= trainer.fullName %>
+                            </h2>
+                            <p>
+                                <%= trainer.bio %>
+                            </p>
+                            <% if (currentUser && currentUser.role==='trainer' && currentUser.id===String(trainer._id))
+                                { %>
+                                <a class="read_more" href="/trainings/new">Create new training</a>
+                                <% } %>
+                        </div>
+                        <div class="app-trainer-image">
+                            <img src="<%= trainer.avatar || '/images/tra.jpg' %>" alt="<%= trainer.fullName %>">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="services">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="titlepage">
+                                <h2>Trainer Programs</h2>
+                                <p>Programs created and owned by <%= trainer.fullName %>.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <% if (trainings.length===0) { %>
+                            <div class="col-md-12">
+                                <div class="app-empty-state">This trainer has not created a training yet.</div>
+                            </div>
+                            <% } %>
+                                <% trainings.forEach((training)=> { %>
+                                    <div class="col-md-4">
+                                        <div class="app-card training-card">
+                                            <div class="se_img">
+                                                <figure><img src="<%= training.image %>" alt="<%= training.title %>">
+                                                </figure>
+                                            </div>
+                                            <div class="app-card-body">
+                                                <span class="app-badge">
+                                                    <%= training.level %>
+                                                </span>
+                                                <h3>
+                                                    <%= training.title %>
+                                                </h3>
+                                                <p>
+                                                    <%= training.summary %>
+                                                </p>
+                                                <p class="app-meta">
+                                                    <%= training.members.length %> enrolled members
+                                                </p>
+                                                <a class="read_more" href="/trainings/<%= training.slug %>">Program
+                                                    details</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <% }) %>
+                    </div>
+                </div>
+            </section>
+
+            <%- include('../../partials/footer') %>

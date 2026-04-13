@@ -1,0 +1,42 @@
+<%- include('../partials/head', { pageTitle }) %>
+    <%- include('../partials/header', { activePage }) %>
+        <%- include('../partials/page-banner', { title: 'Create Training' }) %>
+            <%- include('../partials/alerts', { errors }) %>
+
+                <section class="app-section">
+                    <div class="container">
+                        <div class="auth-shell auth-shell-wide">
+                            <div class="auth-card">
+                                <h2>New training program</h2>
+                                <form action="/trainings" method="POST" class="app-form app-form-grid">
+                                    <div><label>Title</label><input class="contactus" type="text" name="title"
+                                            value="<%= formData.title %>" required></div>
+                                    <div><label>Category</label><input class="contactus" type="text" name="category"
+                                            value="<%= formData.category %>" required></div>
+                                    <div class="app-form-full"><label>Summary</label><input class="contactus"
+                                            type="text" name="summary" value="<%= formData.summary %>" required></div>
+                                    <div class="app-form-full"><label>Description</label><textarea class="textarea"
+                                            name="description" required><%= formData.description %></textarea></div>
+                                    <div><label>Duration (weeks)</label><input class="contactus" type="number" min="1"
+                                            name="durationWeeks" value="<%= formData.durationWeeks %>" required></div>
+                                    <div><label>Level</label><select class="contactus" name="level">
+                                            <option value="beginner" <%=formData.level==='beginner' ? 'selected' : '' %>
+                                                >Beginner</option>
+                                            <option value="intermediate" <%=formData.level==='intermediate' ? 'selected'
+                                                : '' %>>Intermediate</option>
+                                            <option value="advanced" <%=formData.level==='advanced' ? 'selected' : '' %>
+                                                >Advanced</option>
+                                        </select></div>
+                                    <div><label>Price</label><input class="contactus" type="number" min="0" step="0.01"
+                                            name="price" value="<%= formData.price %>" required></div>
+                                    <div><label>Image path</label><input class="contactus" type="text" name="image"
+                                            value="<%= formData.image %>"></div>
+                                    <div class="app-form-full"><button class="send_btn" type="submit">Create
+                                            training</button></div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <%- include('../partials/footer') %>

@@ -1,0 +1,32 @@
+<%- include('../partials/head', { pageTitle }) %>
+    <%- include('../partials/header', { activePage }) %>
+        <%- include('../partials/page-banner', { title: 'Gallery' }) %>
+
+            <div class="gallery">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="titlepage">
+                                <p>The gallery remains close to the original template and keeps the site visually
+                                    recognizable.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="tz-gallery">
+                            <div class="col-sm-12">
+                                <div class="row">
+                                    <% galleryImages.forEach((image)=> { %>
+                                        <div class="col-sm-6 col-md-4">
+                                            <a class="gallery_img" href="<%= image %>"><img src="<%= image %>"
+                                                    alt="Gallery image"></a>
+                                        </div>
+                                        <% }) %>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <%- include('../partials/footer') %>

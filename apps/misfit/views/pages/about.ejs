@@ -1,0 +1,70 @@
+<%- include('../partials/head', { pageTitle }) %>
+    <%- include('../partials/header', { activePage }) %>
+        <%- include('../partials/page-banner', { title: 'About Fitness' }) %>
+
+            <div class="about">
+                <div class="container">
+                    <div class="row d_flex align-items-center">
+                        <div class="col-md-5">
+                            <div class="titlepage">
+                                <p>Misfit Pro takes the original front-end template and turns it into a functional
+                                    backend project with registration, login, trainer dashboards, member enrollments,
+                                    and persisted contact messages.</p>
+                                <p>The goal matches the SmartEdu-style brief: keep a public multi-page experience while
+                                    making the back office flows simple and usable.</p>
+                                <a class="read_more" href="/trainers">Meet Trainers</a>
+                            </div>
+                        </div>
+                        <div class="col-md-7">
+                            <div class="about_img">
+                                <figure><img src="/images/about.jpg" alt="About Misfit Pro"></figure>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <section class="app-section">
+                <div class="container">
+                    <div class="titlepage">
+                        <h2>What is implemented</h2>
+                        <p>The project now reflects the entities and relationships requested in the brief.</p>
+                    </div>
+                    <div class="app-feature-grid">
+                        <div class="app-card">
+                            <div class="app-card-body">
+                                <h3>Role-based users</h3>
+                                <p>Member and trainer registrations are validated and stored securely with hashed
+                                    passwords.</p>
+                            </div>
+                        </div>
+                        <div class="app-card">
+                            <div class="app-card-body">
+                                <h3>Trainer ownership</h3>
+                                <p>Every training belongs to a trainer and can only be edited or deleted by that trainer
+                                    or an admin.</p>
+                            </div>
+                        </div>
+                        <div class="app-card">
+                            <div class="app-card-body">
+                                <h3>Member enrollments</h3>
+                                <p>Members can join and leave trainings, and those relationships appear on dashboards
+                                    and detail pages.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="app-stats-grid mt-4">
+                        <div class="app-stat-card"><strong>
+                                <%= stats.trainingCount %>
+                            </strong><span>Total trainings</span></div>
+                        <div class="app-stat-card"><strong>
+                                <%= stats.trainerCount %>
+                            </strong><span>Active trainers</span></div>
+                        <div class="app-stat-card"><strong>
+                                <%= stats.memberCount %>
+                            </strong><span>Registered members</span></div>
+                    </div>
+                </div>
+            </section>
+
+            <%- include('../partials/footer') %>
