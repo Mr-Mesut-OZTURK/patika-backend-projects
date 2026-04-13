@@ -1,0 +1,62 @@
+<%- include('partials/head', { title: `${item.title} - Agency`, bodyId: 'page-top' }) %>
+    <%- include('partials/navbar', { page: 'detail' }) %>
+
+        <header class="inner-hero">
+            <div class="container">
+                <div class="masthead-subheading">
+                    <%= item.category %>
+                </div>
+                <div class="masthead-heading text-uppercase">
+                    <%= item.title %>
+                </div>
+            </div>
+        </header>
+
+        <section class="page-section section-spacer">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <div class="portfolio-detail-card shadow-lg">
+                            <div class="text-center">
+                                <p class="item-intro text-muted mb-4">
+                                    <%= item.subtitle %>
+                                </p>
+                                <img class="img-fluid d-block mx-auto portfolio-detail-image"
+                                    src="/uploads/<%= item.image %>" alt="<%= item.title %>" />
+                            </div>
+                            <div class="row mt-5 align-items-start">
+                                <div class="col-lg-8">
+                                    <h3 class="text-uppercase mb-3">Project Overview</h3>
+                                    <p class="text-muted detail-copy">
+                                        <%= item.description %>
+                                    </p>
+                                </div>
+                                <div class="col-lg-4">
+                                    <ul class="list-inline project-meta mb-4">
+                                        <li class="mb-2"><strong>Client:</strong>
+                                            <%= item.client || 'Confidential' %>
+                                        </li>
+                                        <li><strong>Category:</strong>
+                                            <%= item.category %>
+                                        </li>
+                                    </ul>
+                                    <div class="admin-actions flex-column align-items-stretch">
+                                        <a class="btn btn-primary text-uppercase"
+                                            href="/portfolio/<%= item._id %>/edit">Edit Project</a>
+                                        <form action="/portfolio/<%= item._id %>?_method=DELETE" method="POST"
+                                            onsubmit="return confirm('Delete this project?')">
+                                            <button class="btn btn-danger text-uppercase w-100" type="submit">Delete
+                                                Project</button>
+                                        </form>
+                                        <a class="btn btn-outline-dark text-uppercase" href="/#portfolio">Back To
+                                            Portfolio</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <%- include('partials/footer') %>

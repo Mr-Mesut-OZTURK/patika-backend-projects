@@ -1,0 +1,74 @@
+.nav-add-button {
+  font-size: 0.8rem;
+  padding: 0.85rem 1.25rem;
+}
+
+.inner-hero {
+  padding-top: 13rem;
+  padding-bottom: 6rem;
+  text-align: center;
+  color: #fff;
+  background-image:
+    linear-gradient(rgba(33, 37, 41, 0.75), rgba(33, 37, 41, 0.75)),
+    url("/assets/img/header-bg.jpg");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+}
+
+.section-spacer {
+  padding-top: 4rem;
+}
+
+.form-shell,
+.portfolio-detail-card,
+.portfolio-empty {
+  background: #fff;
+  border-radius: 1rem;
+  padding: 3rem;
+}
+
+.portfolio-empty {
+  text-align: center;
+}
+
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.portfolio-cover {
+  width: 100%;
+  height: 18rem;
+  object-fit: cover;
+}
+
+.portfolio-image-preview,
+.portfolio-detail-image {
+  max-height: 26rem;
+  object-fit: cover;
+}
+
+.detail-copy {
+  white-space: pre-line;
+}
+
+.project-meta {
+  background: #f8f9fa;
+  border-radius: 1rem;
+  padding: 1.25rem;
+}
+
+@media (max-width: 991.98px) {
+  .nav-add-button {
+    display: inline-block;
+    margin-top: 0.75rem;
+  }
+
+  .form-shell,
+  .portfolio-detail-card,
+  .portfolio-empty {
+    padding: 2rem 1.25rem;
+  }
+}

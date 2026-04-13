@@ -1,0 +1,70 @@
+<%- include('partials/head', { title: 'Add Project - Agency' , bodyId: 'page-top' }) %>
+    <%- include('partials/navbar', { page: 'add' }) %>
+
+        <header class="inner-hero">
+            <div class="container">
+                <div class="masthead-subheading">Agency Portfolio</div>
+                <div class="masthead-heading text-uppercase">Add New Project</div>
+            </div>
+        </header>
+
+        <section class="page-section section-spacer">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="form-shell shadow-lg">
+                            <div class="text-center mb-5">
+                                <h2 class="section-heading text-uppercase">Create Portfolio Item</h2>
+                                <p class="text-muted">Use the same portfolio CRUD workflow as PCAT, adapted for the
+                                    Agency template.</p>
+                            </div>
+
+                            <% if (error) { %>
+                                <div class="alert alert-danger">
+                                    <%= error %>
+                                </div>
+                                <% } %>
+
+                                    <form action="/portfolio" method="POST" enctype="multipart/form-data">
+                                        <div class="form-group mb-4">
+                                            <input class="form-control" type="text" name="title"
+                                                placeholder="Project Title *" value="<%= item?.title || '' %>"
+                                                required />
+                                        </div>
+                                        <div class="form-group mb-4">
+                                            <input class="form-control" type="text" name="subtitle"
+                                                placeholder="Short Subtitle *" value="<%= item?.subtitle || '' %>"
+                                                required />
+                                        </div>
+                                        <div class="form-group mb-4">
+                                            <input class="form-control" type="text" name="category"
+                                                placeholder="Category *" value="<%= item?.category || '' %>" required />
+                                        </div>
+                                        <div class="form-group mb-4">
+                                            <input class="form-control" type="text" name="client"
+                                                placeholder="Client Name" value="<%= item?.client || '' %>" />
+                                        </div>
+                                        <div class="form-group form-group-textarea mb-4">
+                                            <textarea class="form-control" name="description"
+                                                placeholder="Project Description *"
+                                                required><%= item?.description || '' %></textarea>
+                                        </div>
+                                        <div class="form-group mb-5">
+                                            <label class="text-uppercase small fw-bold mb-2">Project Image *</label>
+                                            <input class="form-control" type="file" name="image" accept="image/*"
+                                                required />
+                                        </div>
+                                        <div class="admin-actions justify-content-center">
+                                            <a class="btn btn-outline-dark btn-xl text-uppercase"
+                                                href="/#portfolio">Cancel</a>
+                                            <button class="btn btn-primary btn-xl text-uppercase" type="submit">Save
+                                                Project</button>
+                                        </div>
+                                    </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <%- include('partials/footer') %>
