@@ -1,0 +1,76 @@
+<%- include('partials/header', { page: 'about' }) %>
+
+    <div class="tm-welcome-container tm-fixed-header tm-fixed-header-2">
+        <div class="text-center">
+            <p class="pt-5 px-3 tm-welcome-text tm-welcome-text-2 mb-1 mt-lg-0 mt-5 text-white mx-auto">
+                About PCAT<br>A photo blog built with Node.js & Express
+            </p>
+        </div>
+    </div>
+    <div id="tm-fixed-header-bg"></div>
+    </div>
+
+    <main>
+        <div class="container-fluid px-0">
+            <div class="mx-auto tm-content-container">
+                <div class="row mt-3 mb-5 pb-3">
+                    <div class="col-12">
+                        <div class="mx-auto tm-about-text-container px-3">
+                            <h2 class="tm-page-title mb-4 tm-text-primary">About the Photo Catalog</h2>
+                            <p class="mb-4">PCAT is a dynamic photo blog application built with Node.js, Express,
+                                MongoDB, EJS and Multer.
+                                You can upload, view, update and delete photos along with their titles and descriptions.
+                            </p>
+                            <p class="mb-4">The project demonstrates full CRUD operations with file upload using Multer,
+                                rendered through the EJS template engine on an Express server connected to a MongoDB
+                                database.</p>
+                            <p class="mb-0">Built as part of the Patika.dev Node.js Backend bootcamp.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="parallax-window" data-parallax="scroll" data-image-src="/img/about-2.jpg"></div>
+
+            <div class="mx-auto tm-content-container mt-4 px-3">
+                <div class="row tm-catalog-item-list mb-4">
+                    <div class="col-lg-4 col-md-6 col-sm-12 tm-catalog-item">
+                        <div class="tm-bg-gray p-4">
+                            <i class="fas fa-upload fa-5x p-3 mb-4 tm-about-icon"></i>
+                            <h3 class="tm-text-primary mb-3">Photo Upload</h3>
+                            <p>Upload your photos with a title and description. Supports JPG, PNG, GIF and WebP up to
+                                5MB.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-sm-12 tm-catalog-item">
+                        <div class="tm-bg-gray p-4">
+                            <i class="fas fa-images fa-5x p-3 mb-4 tm-about-icon"></i>
+                            <h3 class="tm-text-primary mb-3">Browse Gallery</h3>
+                            <p>Browse all uploaded photos in a clean responsive grid layout powered by Bootstrap 4.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-sm-12 tm-catalog-item">
+                        <div class="tm-bg-gray p-4">
+                            <i class="fas fa-edit fa-5x p-3 mb-4 tm-about-icon"></i>
+                            <h3 class="tm-text-primary mb-3">Full CRUD</h3>
+                            <p>Create, read, update and delete photos. Edit title and description at any time.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="parallax-window" data-parallax="scroll" data-image-src="/img/about-3.jpg"></div>
+        </div>
+    </main>
+
+    <div class="container-fluid tm-content-container mx-auto pt-5">
+        <%- include('partials/footer') %>
+    </div>
+    </div>
+
+    <script src="/js/jquery-3.4.1.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+    <script src="/js/parallax.min.js"></script>
+    </body>
+
+    </html>

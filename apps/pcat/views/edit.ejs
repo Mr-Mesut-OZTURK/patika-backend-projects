@@ -1,0 +1,67 @@
+<%- include('partials/header', { page: 'photos' }) %>
+
+    <div class="tm-welcome-container tm-fixed-header tm-fixed-header-3">
+        <div class="text-center">
+            <p class="pt-5 px-3 tm-welcome-text tm-welcome-text-2 mb-1 mt-lg-0 mt-5 text-white mx-auto">
+                Edit Photo<br>Update your photo details
+            </p>
+        </div>
+    </div>
+    <div id="tm-fixed-header-bg"></div>
+    </div>
+
+    <main>
+        <div class="container-fluid px-0">
+            <div class="mx-auto tm-content-container">
+                <div class="row mt-3 mb-5 pb-3">
+                    <div class="col-12">
+                        <div class="mx-auto tm-about-text-container px-3">
+                            <h2 class="tm-page-title mb-4 tm-text-primary">Edit Photo Details</h2>
+
+                            <% if (typeof error !=='undefined' && error) { %>
+                                <div class="alert alert-danger rounded-0">
+                                    <%= error %>
+                                </div>
+                                <% } %>
+
+                                    <div class="mb-4">
+                                        <img src="/uploads/<%= photo.image %>" alt="<%= photo.title %>"
+                                            class="img-fluid" style="max-height:300px; border-radius:4px;">
+                                    </div>
+
+                                    <form action="/photos/<%= photo._id %>?_method=PUT" method="POST"
+                                        class="tm-contact-form col-lg-8 px-0">
+                                        <div class="form-group">
+                                            <input type="text" name="title" class="form-control rounded-0"
+                                                placeholder="Photo Title" value="<%= photo.title %>" required />
+                                        </div>
+                                        <div class="form-group">
+                                            <textarea rows="5" name="description" class="form-control rounded-0"
+                                                placeholder="Description (optional)"><%= photo.description || '' %></textarea>
+                                        </div>
+                                        <div class="form-group mb-0 d-flex align-items-center" style="gap:1rem;">
+                                            <button type="submit"
+                                                class="btn btn-primary rounded-0 tm-btn-animate tm-btn-submit tm-icon-submit">
+                                                <span>Update</span>
+                                            </button>
+                                            <a href="/photos/<%= photo._id %>"
+                                                class="btn btn-secondary rounded-0">Cancel</a>
+                                        </div>
+                                    </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mx-auto tm-content-container mt-4 px-3 mb-3">
+                <%- include('partials/footer') %>
+            </div>
+        </div>
+    </main>
+    </div>
+
+    <script src="/js/jquery-3.4.1.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+    </body>
+
+    </html>

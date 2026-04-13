@@ -1,0 +1,98 @@
+<%- include('partials/header', { page: 'photos' }) %>
+
+    <!-- Video hero -->
+    <div class="tm-welcome-container text-center text-white">
+        <div class="tm-welcome-container-inner">
+            <p class="tm-welcome-text mb-1 text-white">Welcome to PCAT — Your Personal Photo Blog.</p>
+            <p class="tm-welcome-text mb-5 text-white">Upload, manage and share your best photos.</p>
+            <a href="#content" class="btn tm-btn-animate tm-btn-cta tm-icon-down">
+                <span>Discover</span>
+            </a>
+        </div>
+    </div>
+
+    <div id="tm-video-container">
+        <video autoplay muted loop id="tm-video">
+            <source src="/video/wheat-field.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <i id="tm-video-control-button" class="fas fa-plus"></i>
+    </div><!-- .position-relative -->
+
+    <div class="container-fluid">
+        <div id="content" class="mx-auto tm-content-container">
+            <main>
+                <div class="row tm-catalog-item-list">
+                    <% if (photos.length===0) { %>
+                        <div class="col-12 text-center py-5">
+                            <p class="tm-text-primary" style="font-size:1.2rem;">No photos yet.</p>
+                            <a href="/photos/add" class="btn btn-primary rounded-0 mt-3">Upload the first photo</a>
+                        </div>
+                        <% } %>
+                            <% photos.forEach(photo=> { %>
+                                <div class="col-lg-4 col-md-6 col-sm-12 tm-catalog-item">
+                                    <div class="position-relative tm-thumbnail-container">
+                                        <img src="/uploads/<%= photo.image %>" alt="<%= photo.title %>"
+                                            class="img-fluid tm-catalog-item-img">
+                                        <a href="/photos/<%= photo._id %>" class="position-absolute tm-img-overlay">
+                                            <i class="fas fa-eye tm-overlay-icon"></i>
+                                        </a>
+                                    </div>
+                                    <div class="p-4 tm-bg-gray tm-catalog-item-description">
+                                        <h3 class="tm-text-primary mb-3 tm-catalog-item-title">
+                                            <%= photo.title %>
+                                        </h3>
+                                        <p class="tm-catalog-item-text">
+                                            <%= photo.description ? photo.description.substring(0, 120) +
+                                                (photo.description.length> 120 ? '...' : '') : '' %>
+                                        </p>
+                                    </div>
+                                </div>
+                                <% }) %>
+                </div>
+            </main>
+
+            <%- include('partials/footer') %>
+        </div><!-- .tm-content-container -->
+    </div>
+    </div><!-- .tm-page-wrap -->
+
+    <script src="/js/jquery-3.4.1.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+    <script>
+        function setVideoSize() {
+            const vidWidth = 1920, vidHeight = 1080;
+            let windowWidth = window.innerWidth;
+            let newVidWidth = windowWidth;
+            let newVidHeight = windowWidth * vidHeight / vidWidth;
+            let marginLeft = 0, marginTop = 0;
+
+            if (newVidHeight < 500) {
+                newVidHeight = 500;
+                newVidWidth = newVidHeight * vidWidth / vidHeight;
+            }
+            if (newVidWidth > windowWidth) marginLeft = -((newVidWidth - windowWidth) / 2);
+            if (newVidHeight > 720) marginTop = -((newVidHeight - $('#tm-video-container').height()) / 2);
+
+            $('#tm-video').css({ width: newVidWidth, height: newVidHeight, marginLeft, marginTop });
+        }
+
+        let videoIsPaused = false;
+        $('#tm-video-control-button').click(function () {
+            if (videoIsPaused) {
+                $('#tm-video').get(0).play();
+                $(this).removeClass('tm-video-paused');
+            } else {
+                $('#tm-video').get(0).pause();
+                $(this).addClass('tm-video-paused');
+            }
+            videoIsPaused = !videoIsPaused;
+        });
+
+        setVideoSize();
+        $(window).resize(setVideoSize);
+    </script>
+    </body>
+
+    </html>
