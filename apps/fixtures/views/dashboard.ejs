@@ -1,0 +1,287 @@
+<% const titleMap={ admin: 'Inventory Command Center' , member: 'Your Reserved Collection' ,
+    customer: 'Showroom Overview' }; const introMap={
+    admin: 'Manage the furniture inventory, watch reservations, and review contact messages from one place.' ,
+    member: 'See the furniture pieces you reserved and jump back into the catalog whenever you want.' ,
+    customer: 'Browse the newest additions and move through the showroom with search, categories, and clean product detail pages.'
+    }; %>
+    <%- include('partials/head', { pageTitle }) %>
+        <%- include('partials/header', { activePage }) %>
+            <%- include('partials/alerts', { errors: [], success: '' }) %>
+
+                <section class="dashboard-section">
+                    <div class="container">
+                        <div class="dashboard-hero">
+                            <div class="dashboard-hero-copy">
+                                <span class="app-kicker">
+                                    <%= profile.role %> dashboard
+                                </span>
+                                <h2>
+                                    <%= titleMap[profile.role] %>
+                                </h2>
+                                <h3>
+                                    <%= profile.fullName %>
+                                </h3>
+                                <p>
+                                    <%= introMap[profile.role] %>
+                                </p>
+                                <div class="dashboard-pill-row">
+                                    <span class="dashboard-pill">
+                                        <%= profile.email %>
+                                    </span>
+                                    <span class="dashboard-pill">
+                                        <%= profile.role %>
+                                    </span>
+                                </div>
+                                <div class="dashboard-profile-summary">
+                                    <strong>Profile summary</strong>
+                                    <p>
+                                        <%= profile.bio || 'No profile note has been added yet.' %>
+                                    </p>
+                                </div>
+                                <% if (profile.role==='admin' ) { %>
+                                    <div class="app-panel-actions" style="margin-top: 22px;">
+                                        <a href="/furnitures/new" class="app-primary-btn">Add Furniture</a>
+                                    </div>
+                                    <% } %>
+                            </div>
+                            <div class="dashboard-hero-stats">
+                                <% quickStats.forEach((item)=> { %>
+                                    <div class="dashboard-hero-stat">
+                                        <span>
+                                            <%= item.label %>
+                                        </span>
+                                        <strong>
+                                            <%= item.value %>
+                                        </strong>
+                                        <small>
+                                            <%= item.helper %>
+                                        </small>
+                                    </div>
+                                    <% }) %>
+                            </div>
+                        </div>
+
+                        <div class="app-section-head" style="margin-top: 40px;">
+                            <div>
+                                <h2 class="good_text">Quick Actions</h2>
+                                <p>Use these shortcuts to move through the most common tasks for your account.</p>
+                            </div>
+                        </div>
+                        <div class="app-card-grid">
+                            <% dashboardActions.forEach((action)=> { %>
+                                <div class="app-panel">
+                                    <h3>
+                                        <%= action.title %>
+                                    </h3>
+                                    <p>
+                                        <%= action.description %>
+                                    </p>
+                                    <div class="app-panel-actions" style="margin-top: 18px;">
+                                        <a href="<%= action.href %>" class="app-primary-btn">
+                                            <%= action.label %>
+                                        </a>
+                                    </div>
+                                </div>
+                                <% }) %>
+                        </div>
+
+                        <% if (profile.role==='admin' ) { %>
+                            <div class="app-section-head" style="margin-top: 40px;">
+                                <div>
+                                    <h2 class="good_text">Furniture Inventory</h2>
+                                    <p>Admins can create, edit, delete, and monitor every reservation attached to each
+                                        item.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="app-dashboard-grid app-dashboard-grid-wide">
+                                <% if (allFurnitures.length===0) { %>
+                                    <div class="app-empty-state">No furniture has been added yet.</div>
+                                    <% } %>
+                                        <% allFurnitures.forEach((furniture)=> { %>
+                                            <div class="app-panel">
+                                                <h3>
+                                                    <%= furniture.title %>
+                                                </h3>
+                                                <p>
+                                                    <%= furniture.summary %>
+                                                </p>
+                                                <div class="app-chip-row">
+                                                    <span class="app-chip">
+                                                        <%= furniture.category %>
+                                                    </span>
+                                                    <span class="app-chip">
+                                                        <%= furniture.material %>
+                                                    </span>
+                                                    <span class="app-chip">$<%= furniture.price %></span>
+                                                </div>
+                                                <div class="app-panel-actions" style="margin-top: 18px;">
+                                                    <a href="/furnitures/<%= furniture.slug %>"
+                                                        class="app-primary-btn">View</a>
+                                                    <a href="/furnitures/<%= furniture.slug %>/edit"
+                                                        class="app-secondary-btn">Edit</a>
+                                                    <form action="/furnitures/<%= furniture.slug %>?_method=DELETE"
+                                                        method="POST">
+                                                        <button type="submit" class="app-danger-btn">Delete</button>
+                                                    </form>
+                                                </div>
+                                                <div class="app-reservation-list">
+                                                    <% if (furniture.reservations.length===0) { %>
+                                                        <div class="app-reservation-pill">No reservations yet.</div>
+                                                        <% } %>
+                                                            <% furniture.reservations.forEach((reservation)=> { %>
+                                                                <div class="app-reservation-pill">
+                                                                    <%= reservation.fullName %> · <%= reservation.email
+                                                                            %>
+                                                                </div>
+                                                                <% }) %>
+                                                </div>
+                                            </div>
+                                            <% }) %>
+                            </div>
+
+                            <div class="app-section-head" id="messages" style="margin-top: 40px;">
+                                <div>
+                                    <h2 class="good_text">Recent Contact Messages</h2>
+                                    <p>
+                                        <%= stats.totalMessages %> total contact messages have been received.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="app-dashboard-grid app-dashboard-grid-wide">
+                                <% if (recentMessages.length===0) { %>
+                                    <div class="app-empty-state">No contact messages yet.</div>
+                                    <% } %>
+                                        <% recentMessages.forEach((message)=> { %>
+                                            <div class="app-panel">
+                                                <h3>
+                                                    <%= message.subject %>
+                                                </h3>
+                                                <p><strong>
+                                                        <%= message.name %>
+                                                    </strong> · <%= message.email %> · <%= message.phone %>
+                                                </p>
+                                                <p>
+                                                    <%= message.message %>
+                                                </p>
+                                            </div>
+                                            <% }) %>
+                            </div>
+                            <% } %>
+
+                                <% if (profile.role==='member' ) { %>
+                                    <div class="app-section-head" style="margin-top: 40px;">
+                                        <div>
+                                            <h2 class="good_text">Your Reservations</h2>
+                                            <p>Reserved items stay listed here for quick access.</p>
+                                        </div>
+                                    </div>
+                                    <div class="app-dashboard-grid app-dashboard-grid-wide">
+                                        <% if (reservedFurnitures.length===0) { %>
+                                            <div class="app-empty-state">You have not reserved any furniture yet.</div>
+                                            <% } %>
+                                                <% reservedFurnitures.forEach((furniture)=> { %>
+                                                    <div class="app-panel">
+                                                        <h3>
+                                                            <%= furniture.title %>
+                                                        </h3>
+                                                        <p>
+                                                            <%= furniture.summary %>
+                                                        </p>
+                                                        <div class="app-chip-row">
+                                                            <span class="app-chip">
+                                                                <%= furniture.category %>
+                                                            </span>
+                                                            <span class="app-chip">
+                                                                <%= furniture.material %>
+                                                            </span>
+                                                            <span class="app-chip">$<%= furniture.price %></span>
+                                                        </div>
+                                                        <div class="app-panel-actions" style="margin-top: 18px;">
+                                                            <a href="/furnitures/<%= furniture.slug %>"
+                                                                class="app-primary-btn">View</a>
+                                                            <form action="/furnitures/<%= furniture.slug %>/cancel"
+                                                                method="POST">
+                                                                <button type="submit" class="app-danger-btn">Cancel
+                                                                    reservation</button>
+                                                            </form>
+                                                        </div>
+                                                    </div>
+                                                    <% }) %>
+                                    </div>
+
+                                    <% if (dashboardSuggestions.length> 0) { %>
+                                        <div class="app-section-head" style="margin-top: 40px;">
+                                            <div>
+                                                <h2 class="good_text">Explore More Pieces</h2>
+                                                <p>These pieces are available to review if you want to reserve something
+                                                    else.</p>
+                                            </div>
+                                        </div>
+                                        <div class="app-card-grid">
+                                            <% dashboardSuggestions.forEach((furniture)=> { %>
+                                                <div class="app-product-card">
+                                                    <div class="app-product-media"><img src="<%= furniture.image %>"
+                                                            alt="<%= furniture.title %>"></div>
+                                                    <h3>
+                                                        <%= furniture.title %>
+                                                    </h3>
+                                                    <p>
+                                                        <%= furniture.summary %>
+                                                    </p>
+                                                    <div class="app-chip-row">
+                                                        <span class="app-chip">
+                                                            <%= furniture.category %>
+                                                        </span>
+                                                        <span class="app-chip">$<%= furniture.price %></span>
+                                                    </div>
+                                                    <div class="app-panel-actions" style="margin-top: 18px;">
+                                                        <a href="/furnitures/<%= furniture.slug %>"
+                                                            class="app-primary-btn">View Detail</a>
+                                                    </div>
+                                                </div>
+                                                <% }) %>
+                                        </div>
+                                        <% } %>
+                                            <% } %>
+
+                                                <% if (profile.role==='customer' ) { %>
+                                                    <div class="app-section-head" style="margin-top: 40px;">
+                                                        <div>
+                                                            <h2 class="good_text">Latest Showroom Picks</h2>
+                                                            <p>Customers can explore every product. Members unlock
+                                                                reservations.</p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="app-card-grid">
+                                                        <% dashboardSuggestions.forEach((furniture)=> { %>
+                                                            <div class="app-product-card">
+                                                                <div class="app-product-media"><img
+                                                                        src="<%= furniture.image %>"
+                                                                        alt="<%= furniture.title %>"></div>
+                                                                <h3>
+                                                                    <%= furniture.title %>
+                                                                </h3>
+                                                                <p>
+                                                                    <%= furniture.summary %>
+                                                                </p>
+                                                                <div class="app-chip-row">
+                                                                    <span class="app-chip">
+                                                                        <%= furniture.category %>
+                                                                    </span>
+                                                                    <span class="app-chip">$<%= furniture.price %>
+                                                                            </span>
+                                                                </div>
+                                                                <div class="app-panel-actions"
+                                                                    style="margin-top: 18px;">
+                                                                    <a href="/furnitures/<%= furniture.slug %>"
+                                                                        class="app-primary-btn">View Detail</a>
+                                                                </div>
+                                                            </div>
+                                                            <% }) %>
+                                                    </div>
+                                                    <% } %>
+                    </div>
+                </section>
+
+                <%- include('partials/footer', { activePage, withTopMargin: false }) %>

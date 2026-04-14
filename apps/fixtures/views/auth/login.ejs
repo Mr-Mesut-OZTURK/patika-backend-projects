@@ -1,0 +1,62 @@
+<% const hasRedirectHint=typeof redirectHint==='string' && redirectHint.length> 0;
+    %>
+    <%- include('../partials/head', { pageTitle, bodyClass: 'app-auth-page' , minimalStyles: true }) %>
+        <%- include('../partials/header', { activePage }) %>
+            <%- include('../partials/alerts', { errors, success: '' }) %>
+
+                <section class="auth-section">
+                    <div class="container">
+                        <div class="auth-shell">
+                            <div class="auth-side">
+                                <span class="app-kicker">Fixtures access</span>
+                                <h2>Sign in to continue your showroom journey.</h2>
+                                <p>Customers browse, members reserve, and admins manage the inventory from a dedicated
+                                    dashboard. The login flow is intentionally simple and validated.</p>
+                                <div class="auth-note-list">
+                                    <div class="auth-note-item">
+                                        <strong>Customer access</strong>
+                                        <span>Browse all furniture pages and use the search experience.</span>
+                                    </div>
+                                    <div class="auth-note-item">
+                                        <strong>Member access</strong>
+                                        <span>Reserve furniture pieces and manage them on the dashboard.</span>
+                                    </div>
+                                    <div class="auth-note-item">
+                                        <strong>Admin access</strong>
+                                        <span>Maintain the entire collection with CRUD operations.</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="auth-box app-form-card">
+                                <h2>Welcome back</h2>
+                                <p>Use the account you created for the Fixtures showroom.</p>
+                                <% if (hasRedirectHint) { %>
+                                    <div class="auth-inline-message">After login, you will return to the page you were
+                                        trying to open.</div>
+                                    <% } %>
+                                        <form action="/auth/login" method="POST" class="app-form-grid">
+                                            <div class="app-form-full app-form-field">
+                                                <label for="email">Email</label>
+                                                <input id="email" type="email" name="email"
+                                                    value="<%= formData.email %>" placeholder="you@example.com"
+                                                    required>
+                                            </div>
+                                            <div class="app-form-full app-form-field">
+                                                <label for="password">Password</label>
+                                                <input id="password" type="password" name="password"
+                                                    placeholder="Enter your password" required>
+                                            </div>
+                                            <div class="app-form-full app-form-actions">
+                                                <button type="submit" class="app-primary-btn">Login</button>
+                                            </div>
+                                        </form>
+                                        <p class="app-contact-note">No account yet? <a href="/auth/register">Create one
+                                                here</a>.
+                                        </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <%- include('../partials/footer', { activePage, withTopMargin: false, minimalScripts: true }) %>

@@ -1,0 +1,113 @@
+<% const hasRedirectHint=typeof redirectHint==='string' && redirectHint.length> 0;
+    %>
+    <%- include('../partials/head', { pageTitle, bodyClass: 'app-auth-page' , minimalStyles: true }) %>
+        <%- include('../partials/header', { activePage }) %>
+            <%- include('../partials/alerts', { errors, success: '' }) %>
+
+                <section class="auth-section">
+                    <div class="container">
+                        <div class="auth-shell">
+                            <div class="auth-side">
+                                <span class="app-kicker">Join Fixtures</span>
+                                <h2>Create a customer or member account.</h2>
+                                <p>Registration follows the SmartEdu-style flow with custom validation and immediate
+                                    dashboard access after a successful signup.</p>
+                                <div class="auth-note-list">
+                                    <div class="auth-note-item">
+                                        <strong>Customer</strong>
+                                        <span>See every product and use the catalog like a digital showroom
+                                            visitor.</span>
+                                    </div>
+                                    <div class="auth-note-item">
+                                        <strong>Member</strong>
+                                        <span>Reserve furniture pieces and keep them visible from your dashboard.</span>
+                                    </div>
+                                    <% if (adminBootstrapEnabled) { %>
+                                        <div class="auth-note-item auth-note-item-accent">
+                                            <strong>Admin bootstrap</strong>
+                                            <span>No admin account exists yet. The first successful registration will be
+                                                promoted to admin automatically.</span>
+                                        </div>
+                                        <% } %>
+                                </div>
+                            </div>
+
+                            <div class="auth-box app-form-card">
+                                <h2>Create account</h2>
+                                <p>Pick your access level, add your profile basics, and enter the showroom.</p>
+                                <% if (hasRedirectHint) { %>
+                                    <div class="auth-inline-message">After registration, you will return to the page you
+                                        were trying to open.</div>
+                                    <% } %>
+                                        <form action="/auth/register" method="POST" class="app-form-grid">
+                                            <div class="app-form-field">
+                                                <label for="fullName">Full name</label>
+                                                <input id="fullName" type="text" name="fullName"
+                                                    value="<%= formData.fullName %>" placeholder="Your full name"
+                                                    required>
+                                            </div>
+                                            <div class="app-form-field">
+                                                <label for="registerEmail">Email</label>
+                                                <input id="registerEmail" type="email" name="email"
+                                                    value="<%= formData.email %>" placeholder="you@example.com"
+                                                    required>
+                                            </div>
+                                            <div class="app-form-field">
+                                                <label for="registerPassword">Password</label>
+                                                <input id="registerPassword" type="password" name="password"
+                                                    placeholder="Minimum 6 characters" required>
+                                            </div>
+                                            <div class="app-form-field">
+                                                <label for="confirmPassword">Confirm password</label>
+                                                <input id="confirmPassword" type="password" name="confirmPassword"
+                                                    placeholder="Repeat your password" required>
+                                            </div>
+                                            <div class="app-form-full">
+                                                <span class="app-form-label">Choose role</span>
+                                                <div class="app-role-grid">
+                                                    <label class="app-role-option">
+                                                        <input type="radio" name="role" value="customer"
+                                                            <%=formData.role==='customer' ? 'checked' : '' %>>
+                                                        <span class="app-role-card">
+                                                            <strong>Customer</strong>
+                                                            <small>View furniture collections and use the public
+                                                                showroom
+                                                                pages.</small>
+                                                        </span>
+                                                    </label>
+                                                    <label class="app-role-option">
+                                                        <input type="radio" name="role" value="member"
+                                                            <%=formData.role==='member' ? 'checked' : '' %>>
+                                                        <span class="app-role-card">
+                                                            <strong>Member</strong>
+                                                            <small>Reserve furniture pieces and manage reservations from
+                                                                the
+                                                                dashboard.</small>
+                                                        </span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="app-form-full app-form-field">
+                                                <label for="bio">Short bio</label>
+                                                <textarea id="bio" name="bio"
+                                                    placeholder="Optional short note about your style, interests, or showroom needs."><%= formData.bio %></textarea>
+                                            </div>
+                                            <% if (adminBootstrapEnabled) { %>
+                                                <div class="app-form-full auth-inline-message">This registration will
+                                                    unlock the admin dashboard automatically because the showroom does
+                                                    not have an admin yet.</div>
+                                                <% } %>
+                                                    <div class="app-form-full app-form-actions">
+                                                        <button type="submit" class="app-primary-btn">Create
+                                                            account</button>
+                                                    </div>
+                                        </form>
+                                        <p class="app-contact-note">Already have an account? <a href="/auth/login">Login
+                                                here</a>.
+                                        </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <%- include('../partials/footer', { activePage, withTopMargin: false, minimalScripts: true }) %>

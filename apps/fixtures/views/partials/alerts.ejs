@@ -1,0 +1,32 @@
+<% const baseErrors=typeof errors !=='undefined' && Array.isArray(errors) ? errors : []; const flashErrorMessage=typeof
+    flashError !=='undefined' ? flashError : '' ; const alertErrors=flashErrorMessage ? [...baseErrors,
+    flashErrorMessage] : baseErrors; const alertSuccess=typeof success !=='undefined' && success ? success : (typeof
+    flashSuccess !=='undefined' ? flashSuccess : '' ); const alertInfo=typeof info !=='undefined' && info ? info :
+    (typeof flashInfo !=='undefined' ? flashInfo : '' ); %>
+    <% if (alertErrors.length || alertSuccess || alertInfo) { %>
+        <section class="app-alert-wrap">
+            <div class="container">
+                <% if (alertErrors.length) { %>
+                    <div class="app-alert app-alert-error">
+                        <ul>
+                            <% alertErrors.forEach((error)=> { %>
+                                <li>
+                                    <%= error %>
+                                </li>
+                                <% }) %>
+                        </ul>
+                    </div>
+                    <% } %>
+                        <% if (alertSuccess) { %>
+                            <div class="app-alert app-alert-success">
+                                <%= alertSuccess %>
+                            </div>
+                            <% } %>
+                                <% if (alertInfo) { %>
+                                    <div class="app-alert app-alert-info">
+                                        <%= alertInfo %>
+                                    </div>
+                                    <% } %>
+            </div>
+        </section>
+        <% } %>

@@ -1,0 +1,85 @@
+<%- include('../../partials/head', { pageTitle }) %>
+    <%- include('../../partials/header', { activePage }) %>
+
+        <section class="app-page-section">
+            <div class="container">
+                <div class="app-section-head">
+                    <div>
+                        <h1 class="furnitures_taital">Our Furnitures Work</h1>
+                        <p class="furnitures_text">Browse the catalog by category, search specific keywords, and open
+                            the item page to reserve if you are a member.</p>
+                    </div>
+                </div>
+
+                <form action="/furnitures" method="GET" class="app-search-shell">
+                    <input type="text" name="q" value="<%= searchQuery %>"
+                        placeholder="Search by title, summary, material...">
+                    <select name="category">
+                        <option value="">All categories</option>
+                        <% categories.forEach((category)=> { %>
+                            <option value="<%= category %>" <%=selectedCategory===category ? 'selected' : '' %>><%=
+                                    category %>
+                            </option>
+                            <% }) %>
+                    </select>
+                    <button type="submit" class="app-search-button">Search</button>
+                </form>
+
+                <div class="app-chip-row" style="margin-top:20px; margin-bottom:26px;">
+                    <a href="/furnitures" class="app-chip">All</a>
+                    <% categories.forEach((category)=> { %>
+                        <a href="/furnitures?category=<%= encodeURIComponent(category) %>" class="app-chip">
+                            <%= category %>
+                        </a>
+                        <% }) %>
+                </div>
+
+                <% if (furnitures.length===0) { %>
+                    <div class="app-empty-state">No furniture matched your search or category filter.</div>
+                    <% } %>
+
+                        <% groupedFurnitures.forEach((group)=> { %>
+                            <section style="margin-top: 34px;">
+                                <div class="app-section-head">
+                                    <div>
+                                        <h2 class="good_text">
+                                            <%= group.category %>
+                                        </h2>
+                                        <p class="app-meta">
+                                            <%= group.items.length %> items in this collection
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="app-card-grid">
+                                    <% group.items.forEach((furniture)=> { %>
+                                        <div class="app-product-card">
+                                            <div class="app-product-media"><img src="<%= furniture.image %>"
+                                                    alt="<%= furniture.title %>"></div>
+                                            <h3>
+                                                <%= furniture.title %>
+                                            </h3>
+                                            <p>
+                                                <%= furniture.summary %>
+                                            </p>
+                                            <div class="app-chip-row">
+                                                <span class="app-chip">
+                                                    <%= furniture.material %>
+                                                </span>
+                                                <span class="app-chip">$<%= furniture.price %></span>
+                                                <% if (furniture.featured) { %>
+                                                    <span class="app-chip">Featured</span>
+                                                    <% } %>
+                                            </div>
+                                            <div class="app-panel-actions" style="margin-top:18px;">
+                                                <a href="/furnitures/<%= furniture.slug %>" class="app-primary-btn">View
+                                                    Detail</a>
+                                            </div>
+                                        </div>
+                                        <% }) %>
+                                </div>
+                            </section>
+                            <% }) %>
+            </div>
+        </section>
+
+        <%- include('../../partials/footer', { activePage, withTopMargin: false }) %>

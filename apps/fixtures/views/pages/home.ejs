@@ -1,0 +1,172 @@
+<%- include('../partials/head', { pageTitle }) %>
+    <%- include('../partials/header', { activePage }) %>
+
+        <div class="banner_section layout_padding">
+            <div class="banner_section_2">
+                <div class="owl-carousel owl-theme gift_owl_carousel">
+                    <div class="item">
+                        <div class="banner_main app-banner-copy">
+                            <span class="app-kicker">Fixtures showroom</span>
+                            <h3 class="banner_taital">Modern furniture, functional backend, real member reservations.
+                            </h3>
+                            <p>Browse categories, search the catalog, reserve as a member, and manage the full inventory
+                                from a focused admin dashboard.</p>
+                            <div class="app-panel-actions">
+                                <a href="/furnitures" class="app-primary-btn">Explore Furnitures</a>
+                                <a href="/about" class="app-secondary-btn">About Project</a>
+                            </div>
+                            <img src="/images/banner-img.png" alt="Fixtures hero">
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="banner_main app-banner-copy">
+                            <span class="app-kicker">Category based</span>
+                            <h3 class="banner_taital">Bedroom, office, bathroom and more in one searchable collection.
+                            </h3>
+                            <p>The furniture list supports category filtering and quick search so customers and members
+                                can move through the catalog without friction.</p>
+                            <img src="/images/banner-img1.png" alt="Fixtures category hero">
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="banner_main app-banner-copy">
+                            <span class="app-kicker">Role aware</span>
+                            <h3 class="banner_taital">Customers view, members reserve, admins control the inventory.
+                            </h3>
+                            <p>The project follows the SmartEdu-style brief with custom auth, validation, multi-page
+                                structure, and a simple admin workflow.</p>
+                            <img src="/images/banner-img2.png" alt="Fixtures role hero">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="app-search-strip">
+            <div class="container">
+                <form action="/furnitures" method="GET" class="app-search-shell">
+                    <input type="text" name="q" placeholder="Search chairs, wood, office, sideboard...">
+                    <select name="category">
+                        <option value="">All categories</option>
+                        <% categories.forEach((category)=> { %>
+                            <option value="<%= category %>">
+                                <%= category %>
+                            </option>
+                            <% }) %>
+                    </select>
+                    <button type="submit" class="app-search-button">Search</button>
+                </form>
+            </div>
+        </section>
+
+        <div class="about_section layout_padding">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <h1 class="about_taital">About Our Shop</h1>
+                        <p class="about_text">Fixtures turns the original furniture template into a functional backend
+                            project with category browsing, member reservations, admin CRUD, contact handling, and
+                            custom authentication.</p>
+                    </div>
+                </div>
+                <div class="about_section_2 layout_padding">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <div class="about_img"><img src="/images/about-img.png" alt="About Fixtures"></div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="good_text">Furniture project with real workflows</div>
+                            <p class="making_text">Customers can freely browse the catalog, members can reserve the
+                                pieces they want, and admins manage the showroom stock from a dedicated dashboard.</p>
+                            <div class="app-stat-grid">
+                                <div class="app-stat-card"><strong>
+                                        <%= stats.furnitureCount %>
+                                    </strong><span>Total products</span></div>
+                                <div class="app-stat-card"><strong>
+                                        <%= stats.categoryCount %>
+                                    </strong><span>Categories</span></div>
+                                <div class="app-stat-card"><strong>
+                                        <%= stats.memberCount %>
+                                    </strong><span>Members</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="furnitures_section layout_padding">
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <h1 class="furnitures_taital">Featured Collections</h1>
+                        <p class="furnitures_text">A quick look at the highlighted items currently promoted inside the
+                            Fixtures catalog.</p>
+                    </div>
+                </div>
+                <div class="furnitures_section_2">
+                    <div class="row">
+                        <% if (featuredFurnitures.length===0) { %>
+                            <div class="col-md-12">
+                                <div class="app-empty-state">No featured furniture has been added yet.</div>
+                            </div>
+                            <% } %>
+                                <% featuredFurnitures.forEach((furniture)=> { %>
+                                    <div class="col-md-4">
+                                        <div class="app-feature-card">
+                                            <div class="hover01 column">
+                                                <figure><img src="<%= furniture.image %>" alt="<%= furniture.title %>">
+                                                </figure>
+                                            </div>
+                                            <h3 class="introduction_text">
+                                                <%= furniture.title %>
+                                            </h3>
+                                            <p class="app-meta">
+                                                <%= furniture.category %> · <%= furniture.material %>
+                                            </p>
+                                            <div class="app-panel-actions">
+                                                <span class="app-chip">$<%= furniture.price %></span>
+                                                <a href="/furnitures/<%= furniture.slug %>"
+                                                    class="app-secondary-btn">See More</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <% }) %>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="blog_section layout_padding">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <h1 class="blog_taital">Trending Products</h1>
+                    </div>
+                </div>
+            </div>
+            <div class="container">
+                <div class="app-card-grid">
+                    <% trendingFurnitures.forEach((furniture)=> { %>
+                        <div class="app-product-card">
+                            <div class="app-product-media"><img src="<%= furniture.image %>"
+                                    alt="<%= furniture.title %>"></div>
+                            <h3>
+                                <%= furniture.title %>
+                            </h3>
+                            <p>
+                                <%= furniture.summary %>
+                            </p>
+                            <div class="app-chip-row">
+                                <span class="app-chip">
+                                    <%= furniture.category %>
+                                </span>
+                                <span class="app-chip">$<%= furniture.price %></span>
+                            </div>
+                        </div>
+                        <% }) %>
+                </div>
+            </div>
+        </div>
+
+        <%- include('../partials/footer', { activePage, withTopMargin: false }) %>

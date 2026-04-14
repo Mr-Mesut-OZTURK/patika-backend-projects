@@ -1,0 +1,87 @@
+<%- include('../partials/head', { pageTitle, bodyClass: 'app-lite-page' , minimalStyles: true }) %>
+    <%- include('../partials/header', { activePage }) %>
+
+        <section class="app-page-section">
+            <div class="container">
+                <div class="app-detail-grid">
+                    <div class="app-detail-media">
+                        <img src="<%= furniture.image %>" alt="<%= furniture.title %>">
+                    </div>
+                    <div class="app-detail-copy">
+                        <span class="app-chip">
+                            <%= furniture.category %>
+                        </span>
+                        <h2 style="margin-top:18px;">
+                            <%= furniture.title %>
+                        </h2>
+                        <p>
+                            <%= furniture.description %>
+                        </p>
+                        <div class="app-chip-row" style="margin-top:18px;">
+                            <span class="app-chip">Material: <%= furniture.material %></span>
+                            <span class="app-chip">$<%= furniture.price %></span>
+                            <span class="app-chip">
+                                <%= furniture.reservations.length %> reservations
+                            </span>
+                            <% if (furniture.featured) { %>
+                                <span class="app-chip">Featured</span>
+                                <% } %>
+                        </div>
+                        <div class="app-panel-actions" style="margin-top:24px;">
+                            <% if (currentUser && currentUser.role==='member' && !isReserved) { %>
+                                <form action="/furnitures/<%= furniture.slug %>/reserve" method="POST">
+                                    <button type="submit" class="app-primary-btn">Reserve this item</button>
+                                </form>
+                                <% } %>
+                                    <% if (currentUser && currentUser.role==='member' && isReserved) { %>
+                                        <form action="/furnitures/<%= furniture.slug %>/cancel" method="POST">
+                                            <button type="submit" class="app-danger-btn">Cancel reservation</button>
+                                        </form>
+                                        <% } %>
+                                            <% if (currentUser && currentUser.role==='admin' ) { %>
+                                                <a href="/furnitures/<%= furniture.slug %>/edit"
+                                                    class="app-secondary-btn">Edit</a>
+                                                <form action="/furnitures/<%= furniture.slug %>?_method=DELETE"
+                                                    method="POST">
+                                                    <button type="submit" class="app-danger-btn">Delete</button>
+                                                </form>
+                                                <% } %>
+                                                    <a href="/furnitures" class="app-secondary-btn">Back to catalog</a>
+                        </div>
+                        <% if (currentUser && currentUser.role==='customer' ) { %>
+                            <p class="app-contact-note">Customer accounts can browse the catalog. Register as a member
+                                if you want reservation access.</p>
+                            <% } %>
+                    </div>
+                </div>
+
+                <div class="app-section-head" style="margin-top: 40px;">
+                    <div>
+                        <h2 class="good_text">Related Pieces</h2>
+                        <p>More furniture from the <%= furniture.category %> collection.</p>
+                    </div>
+                </div>
+                <div class="app-card-grid">
+                    <% if (relatedFurnitures.length===0) { %>
+                        <div class="app-empty-state">No related furniture found yet.</div>
+                        <% } %>
+                            <% relatedFurnitures.forEach((item)=> { %>
+                                <div class="app-product-card">
+                                    <div class="app-product-media"><img src="<%= item.image %>" alt="<%= item.title %>">
+                                    </div>
+                                    <h3>
+                                        <%= item.title %>
+                                    </h3>
+                                    <p>
+                                        <%= item.summary %>
+                                    </p>
+                                    <div class="app-panel-actions" style="margin-top:18px;">
+                                        <a href="/furnitures/<%= item.slug %>" class="app-primary-btn">View Detail</a>
+                                    </div>
+                                </div>
+                                <% }) %>
+                </div>
+            </div>
+        </section>
+
+        <%- include('../partials/footer', { activePage, withTopMargin: true, minimalScripts: true }) %>

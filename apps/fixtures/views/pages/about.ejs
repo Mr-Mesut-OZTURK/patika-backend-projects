@@ -1,0 +1,54 @@
+<%- include('../partials/head', { pageTitle }) %>
+    <%- include('../partials/header', { activePage }) %>
+
+        <div class="about_section layout_padding">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <h1 class="about_taital">About Fixtures Project</h1>
+                        <p class="about_text">This project keeps the original furniture template while adding the
+                            backend behaviors requested in the brief: role-based auth, searchable furniture catalog,
+                            category grouping, reservations, contact persistence, and admin CRUD.</p>
+                    </div>
+                </div>
+                <div class="about_section_2 layout_padding">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <div class="about_img"><img src="/images/about-img.png" alt="Fixtures concept"></div>
+                        </div>
+                        <div class="col-md-6 app-inline-stack">
+                            <div class="good_text">How the roles work</div>
+                            <div class="app-panel">
+                                <h3>Customers</h3>
+                                <p>Customers can browse every furniture item and use search plus category filters to
+                                    discover the catalog.</p>
+                            </div>
+                            <div class="app-panel">
+                                <h3>Members</h3>
+                                <p>Members gain reservation access and can manage their reserved pieces from the
+                                    dashboard.</p>
+                            </div>
+                            <div class="app-panel">
+                                <h3>Admins</h3>
+                                <p>Admins control the entire inventory, create and update furniture entries, and review
+                                    contact messages.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="app-stat-grid">
+                    <div class="app-stat-card"><strong>
+                            <%= stats.furnitureCount %>
+                        </strong><span>Furniture items</span></div>
+                    <div class="app-stat-card"><strong>
+                            <%= stats.memberCount %>
+                        </strong><span>Members</span></div>
+                    <div class="app-stat-card"><strong>
+                            <%= stats.customerCount %>
+                        </strong><span>Customers</span></div>
+                </div>
+            </div>
+        </div>
+
+        <%- include('../partials/footer', { activePage, withTopMargin: false }) %>
